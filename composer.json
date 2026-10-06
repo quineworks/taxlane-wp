@@ -1,0 +1,21 @@
+{
+    "name": "quineworks/taxlane-calculators",
+    "description": "TaxLane Nigeria Tax Calculators — a free WordPress plugin that embeds TaxLane's calculators via a [taxlane_calculator] shortcode.",
+    "type": "wordpress-plugin",
+    "license": "GPL-2.0-or-later",
+    "homepage": "https://taxlane.ng/developers",
+    "support": {
+        "issues": "https://github.com/quineworks/taxlane-wp/issues",
+        "source": "https://github.com/quineworks/taxlane-wp"
+    },
+    "require": {
+        "php": ">=7.4"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "scripts": {
+        "test": "phpunit"
+    },
+    "minimum-stability": "stable"
+}
