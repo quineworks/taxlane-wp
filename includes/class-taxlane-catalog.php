@@ -30,7 +30,7 @@ class TaxLane_Catalog {
 	 * successfully yet, e.g. right after activation before the first
 	 * fetch completes.
 	 *
-	 * @return array{calculators: array<int, array{id: string, path: string, title: string}>, updatedAt: ?string, fetchedAt: ?int}
+	 * @return array{calculators: array<int, array{id: string, path: string, title: string, locales?: array<int, string>}>, updatedAt: ?string, fetchedAt: ?int}
 	 */
 	public static function get_cached() {
 		$cached = get_option( self::CACHE_OPTION, array() );
@@ -54,7 +54,7 @@ class TaxLane_Catalog {
 	 * Looks up a single calculator by the shortcode's `type` id.
 	 *
 	 * @param string $id
-	 * @return array{id: string, path: string, title: string}|null
+	 * @return array{id: string, path: string, title: string, locales?: array<int, string>}|null
 	 */
 	public static function find( $id ) {
 		if ( '' === $id ) {
@@ -139,6 +139,22 @@ class TaxLane_Catalog {
 				|| ! is_string( $entry['title'] )
 			) {
 				return false;
+			}
+
+			// `locales` is optional (tax-lane#2836) -- an older catalog
+			// fetched before this field existed is still a valid catalog,
+			// just one `TaxLane_Shortcode` treats as English-only (see
+			// resolve_locale_path()'s fallback). When present, every entry
+			// must be a string.
+			if ( isset( $entry['locales'] ) ) {
+				if ( ! is_array( $entry['locales'] ) ) {
+					return false;
+				}
+				foreach ( $entry['locales'] as $locale ) {
+					if ( ! is_string( $locale ) ) {
+						return false;
+					}
+				}
 			}
 		}
 

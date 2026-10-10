@@ -59,6 +59,63 @@ final class TaxLaneSettingsPageTest extends TestCase {
 		self::assertStringContainsString( '2026-10-06', $html );
 	}
 
+	public function test_render_page_shows_language_dropdown_for_each_locale(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = true;
+		$GLOBALS['taxlane_wp_test']['options']['taxlane_calculators_catalog'] = array(
+			'calculators' => array(
+				array(
+					'id'      => 'paye',
+					'path'    => '/calculator/paye',
+					'title'   => 'Nigeria PAYE Calculator 2026 — TaxLane',
+					'locales' => array( 'en', 'pcm', 'ha', 'yo', 'ig' ),
+				),
+			),
+			'updatedAt'   => '2026-10-06',
+			'fetchedAt'   => time(),
+		);
+
+		ob_start();
+		TaxLane_Settings_Page::render_page();
+		$html = ob_get_clean();
+
+		self::assertStringContainsString( 'taxlane-locale-select', $html );
+		self::assertStringContainsString( 'Yorùbá', $html );
+		self::assertStringContainsString(
+			'data-shortcode="[taxlane_calculator type=&quot;paye&quot; locale=&quot;ha&quot;]"',
+			$html
+		);
+	}
+
+	public function test_render_page_defaults_locale_dropdown_to_english_when_catalog_entry_predates_locales(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = true;
+		$GLOBALS['taxlane_wp_test']['options']['taxlane_calculators_catalog'] = array(
+			'calculators' => array(
+				array( 'id' => 'paye', 'path' => '/calculator/paye', 'title' => 'Nigeria PAYE Calculator 2026 — TaxLane' ),
+			),
+			'updatedAt'   => '2026-10-06',
+			'fetchedAt'   => time(),
+		);
+
+		ob_start();
+		TaxLane_Settings_Page::render_page();
+		$html = ob_get_clean();
+
+		self::assertSame( 1, substr_count( $html, '<option' ) );
+		self::assertStringContainsString( 'English', $html );
+	}
+
+	public function test_shortcode_for_omits_locale_attribute_for_english(): void {
+		self::assertSame( '[taxlane_calculator type="paye"]', TaxLane_Settings_Page::shortcode_for( 'paye' ) );
+		self::assertSame( '[taxlane_calculator type="paye"]', TaxLane_Settings_Page::shortcode_for( 'paye', 'en' ) );
+	}
+
+	public function test_shortcode_for_includes_locale_attribute_for_non_english(): void {
+		self::assertSame(
+			'[taxlane_calculator type="paye" locale="ha"]',
+			TaxLane_Settings_Page::shortcode_for( 'paye', 'ha' )
+		);
+	}
+
 	public function test_maybe_render_notice_renders_and_clears_a_pending_notice(): void {
 		set_transient( TaxLane_Settings_Page::NOTICE_TRANSIENT, array( 'type' => 'error', 'message' => 'oops' ), 60 );
 

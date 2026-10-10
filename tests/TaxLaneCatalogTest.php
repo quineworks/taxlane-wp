@@ -96,4 +96,66 @@ final class TaxLaneCatalogTest extends TestCase {
 		self::assertInstanceOf( WP_Error::class, $result );
 		self::assertSame( 'Cached PAYE', TaxLane_Catalog::find( 'paye' )['title'] );
 	}
+
+	// tax-lane#2836 -- the catalog's new `locales` field.
+	public function test_refresh_accepts_an_entry_with_a_locales_field(): void {
+		$GLOBALS['taxlane_wp_test']['http_response'] = array(
+			'response' => array( 'code' => 200 ),
+			'body'      => json_encode(
+				array(
+					'updatedAt'   => '2026-10-10',
+					'calculators' => array(
+						array(
+							'id'      => 'paye',
+							'path'    => '/calculator/paye',
+							'title'   => 'Nigeria PAYE Calculator 2026 — TaxLane',
+							'locales' => array( 'en', 'pcm', 'ha', 'yo', 'ig' ),
+						),
+					),
+				)
+			),
+		);
+
+		$result = TaxLane_Catalog::refresh();
+
+		self::assertTrue( $result );
+		self::assertSame( array( 'en', 'pcm', 'ha', 'yo', 'ig' ), TaxLane_Catalog::find( 'paye' )['locales'] );
+	}
+
+	public function test_refresh_rejects_a_non_array_locales_field(): void {
+		$GLOBALS['taxlane_wp_test']['http_response'] = array(
+			'response' => array( 'code' => 200 ),
+			'body'      => json_encode(
+				array(
+					'updatedAt'   => '2026-10-10',
+					'calculators' => array(
+						array( 'id' => 'paye', 'path' => '/calculator/paye', 'title' => 'PAYE', 'locales' => 'en' ),
+					),
+				)
+			),
+		);
+
+		$result = TaxLane_Catalog::refresh();
+
+		self::assertInstanceOf( WP_Error::class, $result );
+	}
+
+	public function test_refresh_accepts_an_entry_with_no_locales_field_at_all(): void {
+		$GLOBALS['taxlane_wp_test']['http_response'] = array(
+			'response' => array( 'code' => 200 ),
+			'body'      => json_encode(
+				array(
+					'updatedAt'   => '2026-10-10',
+					'calculators' => array(
+						array( 'id' => 'paye', 'path' => '/calculator/paye', 'title' => 'PAYE' ),
+					),
+				)
+			),
+		);
+
+		$result = TaxLane_Catalog::refresh();
+
+		self::assertTrue( $result );
+		self::assertArrayNotHasKey( 'locales', TaxLane_Catalog::find( 'paye' ) );
+	}
 }

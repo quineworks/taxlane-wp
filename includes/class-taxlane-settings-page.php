@@ -17,6 +17,19 @@ class TaxLane_Settings_Page {
 	const REFRESH_ACTION   = 'taxlane_calculators_refresh';
 	const NOTICE_TRANSIENT = 'taxlane_calculators_refresh_notice';
 
+	// Display labels for the per-calculator language dropdown (tax-
+	// lane#2836, spec docs/product/embed-widget-locale-selection.md) --
+	// same label set EmbedPanel.tsx's own selector uses. `en` is listed
+	// first so it's always the dropdown's (and every calculator's) default
+	// option, matching the shortcode's own "locale omitted" default.
+	const LOCALE_LABELS = array(
+		'en'  => 'English',
+		'pcm' => 'Pidgin',
+		'ha'  => 'Hausa',
+		'yo'  => 'Yorùbá',
+		'ig'  => 'Igbo',
+	);
+
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_post_' . self::REFRESH_ACTION, array( __CLASS__, 'handle_refresh' ) );
@@ -74,6 +87,34 @@ class TaxLane_Settings_Page {
 			);
 	}
 
+	/**
+	 * The exact `[taxlane_calculator]` shortcode for one calculator at one
+	 * locale -- `en` (the default) omits the `locale` attribute entirely,
+	 * identical to how a hand-typed shortcode looks today, rather than
+	 * printing a redundant `locale="en"` no real author would type.
+	 *
+	 * @param string $id
+	 * @param string $locale
+	 * @return string
+	 */
+	public static function shortcode_for( $id, $locale = 'en' ) {
+		if ( 'en' === $locale ) {
+			return sprintf( '[taxlane_calculator type="%s"]', $id );
+		}
+
+		return sprintf( '[taxlane_calculator type="%s" locale="%s"]', $id, $locale );
+	}
+
+	/**
+	 * @param array{id: string, locales?: array<int, string>} $calculator
+	 * @return array<int, string>
+	 */
+	private static function locales_for( $calculator ) {
+		return isset( $calculator['locales'] ) && is_array( $calculator['locales'] ) && ! empty( $calculator['locales'] )
+			? $calculator['locales']
+			: array( 'en' );
+	}
+
 	public static function maybe_render_notice() {
 		$notice = get_transient( self::NOTICE_TRANSIENT );
 		if ( ! $notice ) {
@@ -115,6 +156,7 @@ class TaxLane_Settings_Page {
 					<thead>
 						<tr>
 							<th><?php esc_html_e( 'Calculator', 'taxlane-calculators' ); ?></th>
+							<th><?php esc_html_e( 'Language', 'taxlane-calculators' ); ?></th>
 							<th><?php esc_html_e( 'Shortcode', 'taxlane-calculators' ); ?></th>
 						</tr>
 					</thead>
@@ -123,11 +165,24 @@ class TaxLane_Settings_Page {
 							<tr>
 								<td><?php echo esc_html( $calculator['title'] ); ?></td>
 								<td>
+									<select class="taxlane-locale-select">
+										<?php foreach ( self::locales_for( $calculator ) as $locale ) : ?>
+											<option
+												value="<?php echo esc_attr( $locale ); ?>"
+												data-shortcode="<?php echo esc_attr( self::shortcode_for( $calculator['id'], $locale ) ); ?>"
+											>
+												<?php echo esc_html( self::LOCALE_LABELS[ $locale ] ?? $locale ); ?>
+											</option>
+										<?php endforeach; ?>
+									</select>
+								</td>
+								<td>
 									<input
 										type="text"
 										readonly="readonly"
 										onclick="this.select();"
-										value="<?php echo esc_attr( sprintf( '[taxlane_calculator type="%s"]', $calculator['id'] ) ); ?>"
+										class="taxlane-shortcode-input"
+										value="<?php echo esc_attr( self::shortcode_for( $calculator['id'] ) ); ?>"
 										style="width:100%;font-family:monospace;"
 									/>
 								</td>
@@ -135,6 +190,14 @@ class TaxLane_Settings_Page {
 						<?php endforeach; ?>
 					</tbody>
 				</table>
+				<script>
+				document.querySelectorAll( '.taxlane-locale-select' ).forEach( function ( select ) {
+					select.addEventListener( 'change', function () {
+						var input = select.closest( 'tr' ).querySelector( '.taxlane-shortcode-input' );
+						input.value = select.options[ select.selectedIndex ].dataset.shortcode;
+					} );
+				} );
+				</script>
 				<?php if ( $catalog['updatedAt'] ) : ?>
 					<p class="description">
 						<?php

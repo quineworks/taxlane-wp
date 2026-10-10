@@ -14,7 +14,18 @@ final class TaxLaneShortcodeTest extends TestCase {
 
 		$GLOBALS['taxlane_wp_test']['options']['taxlane_calculators_catalog'] = array(
 			'calculators' => array(
-				array( 'id' => 'paye', 'path' => '/calculator/paye', 'title' => 'Nigeria PAYE Calculator 2026 — TaxLane' ),
+				array(
+					'id'      => 'paye',
+					'path'    => '/calculator/paye',
+					'title'   => 'Nigeria PAYE Calculator 2026 — TaxLane',
+					'locales' => array( 'en', 'pcm', 'ha', 'yo', 'ig' ),
+				),
+				array(
+					'id'      => 'wht',
+					'path'    => '/calculator/wht',
+					'title'   => 'Nigeria Withholding Tax (WHT) Calculator — TaxLane',
+					'locales' => array( 'en', 'pcm', 'ha', 'yo', 'ig' ),
+				),
 				array( 'id' => 'lagos-land-use-charge', 'path' => '/calculator/lagos-land-use-charge', 'title' => 'Lagos Land Use Charge — TaxLane' ),
 			),
 			'updatedAt'   => '2026-10-06',
@@ -86,5 +97,63 @@ final class TaxLaneShortcodeTest extends TestCase {
 
 		self::assertStringContainsString( 'class="taxlane-calculator-embed"', $paye );
 		self::assertStringContainsString( 'class="taxlane-calculator-embed"', $luc );
+	}
+
+	/**
+	 * tax-lane#2836 -- spec docs/product/embed-widget-locale-selection.md.
+	 */
+	public function test_omitted_locale_renders_the_plain_english_path_unchanged(): void {
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_valid_locale_renders_the_locale_prefixed_path(): void {
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'locale' => 'ha' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/ha/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_locale_en_renders_the_plain_english_path_with_no_prefix(): void {
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'locale' => 'en' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_locale_composes_with_theme_on_the_locale_prefixed_path(): void {
+		$html = TaxLane_Shortcode::render( array( 'type' => 'wht', 'locale' => 'ig', 'theme' => 'dark' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/ig/calculator/wht?embed=1&amp;theme=dark"', $html );
+	}
+
+	public function test_unsupported_locale_falls_back_to_english_for_every_visitor(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts'] = false;
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'locale' => 'fr' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1"', $html );
+		self::assertStringNotContainsString( 'TaxLane:', $html );
+	}
+
+	public function test_unsupported_locale_shows_admin_only_notice_to_an_editor(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts'] = true;
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'locale' => 'fr' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1"', $html );
+		self::assertStringContainsString( 'fr', $html );
+		// esc_html() entity-encodes the apostrophe (ENT_QUOTES).
+		self::assertStringContainsString( 'isn&#039;t available in locale', $html );
+	}
+
+	public function test_a_calculator_with_no_locales_field_in_the_cached_catalog_falls_back_to_english_for_a_non_en_locale(): void {
+		// Simulates a catalog fetched before tax-lane#2836 shipped -- no
+		// `locales` key at all, not an empty one.
+		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts'] = true;
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'lagos-land-use-charge', 'locale' => 'ha' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/lagos-land-use-charge?embed=1"', $html );
+		self::assertStringContainsString( 'isn&#039;t available in locale', $html );
 	}
 }
