@@ -16,6 +16,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 
 `[taxlane_calculator type="paye"]`
 `[taxlane_calculator type="lagos-land-use-charge" theme="dark" height="800"]`
+`[taxlane_calculator type="paye" locale="ha"]`
 
 = Features =
 
@@ -23,6 +24,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 * A **Settings → TaxLane Calculators** page lists every available calculator with a ready-to-copy shortcode, so you never have to hand-type a `type` value.
 * The embedded calculator auto-resizes to fit its content after loading — no fixed iframe height guessing.
 * Optional `theme="light"` or `theme="dark"`; omitted, the calculator follows the visitor's own OS/browser preference.
+* Optional `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to embed a calculator in that language instead of English — every calculator in the catalog supports all four.
 * Works in the classic editor, the block editor's Shortcode block, and any page builder that renders shortcodes (Elementor, Divi, and others).
 * Zero configuration, zero paid dependencies, zero ongoing cost — the plugin just renders an iframe pointed at TaxLane's own calculators.
 
@@ -52,6 +54,10 @@ The plugin fetches its calculator list from `taxlane.ng/embeddable-calculators.j
 = Can I use more than one calculator on the same page? =
 
 Yes — add as many `[taxlane_calculator]` shortcodes as you like; each resizes independently, and the shared resize script is only loaded once per page.
+
+= Can I embed a calculator in a language other than English? =
+
+Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to the shortcode, e.g. `[taxlane_calculator type="paye" locale="ha"]`. Omit it for English. Every calculator in the catalog currently supports all four languages.
 
 == Screenshots ==
 

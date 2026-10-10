@@ -7,6 +7,7 @@ with one shortcode — no coding required.
 ```
 [taxlane_calculator type="paye"]
 [taxlane_calculator type="lagos-land-use-charge" theme="dark" height="800"]
+[taxlane_calculator type="paye" locale="ha"]
 ```
 
 - `type` (required) — one of the ids listed on **Settings → TaxLane
@@ -18,6 +19,11 @@ with one shortcode — no coding required.
   follow the visitor's own OS/browser preference.
 - `height` (optional, default `700`) — the iframe's pre-resize fallback
   height; the embedded calculator auto-resizes it after load.
+- `locale` (optional) — one of `pcm` (Nigerian Pidgin), `ha` (Hausa), `yo`
+  (Yorùbá), or `ig` (Igbo); omitted (or `en`) embeds the English version.
+  Every calculator currently in the catalog supports all four. An
+  unsupported locale for a given calculator falls back to the English
+  embed, with a notice shown to logged-in editors only.
 
 See `docs/product/wordpress-calculator-plugin.md` (this repo) for the full
 spec this plugin implements (tax-lane#2692, built across #2705/#2706/#2707).
