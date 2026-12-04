@@ -21,11 +21,12 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 = Features =
 
 * One shortcode, every calculator — PAYE, VAT, CIT, and every federal and state calculator TaxLane publishes, picked by a `type` attribute.
+* A native **TaxLane Calculator** block for the block editor, with the same calculator type, theme, language, and height controls as the shortcode — search for "TaxLane Calculator", "Tax Calculator", or "PAYE" in the block inserter.
 * A **Settings → TaxLane Calculators** page lists every available calculator with a ready-to-copy shortcode, so you never have to hand-type a `type` value.
 * The embedded calculator auto-resizes to fit its content after loading — no fixed iframe height guessing.
 * Optional `theme="light"` or `theme="dark"`; omitted, the calculator follows the visitor's own OS/browser preference.
 * Optional `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to embed a calculator in that language instead of English — every calculator in the catalog supports all four.
-* Works in the classic editor, the block editor's Shortcode block, and any page builder that renders shortcodes (Elementor, Divi, and others).
+* Works everywhere: the native block editor block, the classic editor, the block editor's generic Shortcode block, and any page builder that renders shortcodes (Elementor, Divi, and others).
 * Zero configuration, zero paid dependencies, zero ongoing cost — the plugin just renders an iframe pointed at TaxLane's own calculators.
 
 A non-removable "Calculator by TaxLane" attribution link is included with every embedded calculator.
@@ -68,6 +69,7 @@ Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo
 
 = 1.0.0 =
 * Initial release: `[taxlane_calculator]` shortcode, Settings page, and auto-resize support.
+* Native **TaxLane Calculator** block for the block editor, alongside the shortcode (same calculator type, theme, language, and height controls; one shared rendering path, so both surfaces always stay in sync).
 
 == Upgrade Notice ==
 

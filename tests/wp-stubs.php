@@ -41,6 +41,10 @@ function taxlane_wp_test_reset() {
 		'scheduled'            => array(),
 		'redirected_to'        => null,
 		'http_response'        => null,
+		'registered_scripts'   => array(),
+		'registered_styles'    => array(),
+		'localized_scripts'    => array(),
+		'registered_blocks'    => array(),
 	);
 }
 taxlane_wp_test_reset();
@@ -226,4 +230,37 @@ function wp_die( $message = '' ) {
 
 function submit_button( $text = 'Save Changes', $type = 'primary', $name = 'submit', $wrap = true, $other_attributes = null ) {
 	echo '<button type="submit" name="' . esc_attr( $name ) . '">' . esc_html( $text ) . '</button>';
+}
+
+function wp_parse_args( $args, $defaults = array() ) {
+	if ( is_object( $args ) ) {
+		$args = get_object_vars( $args );
+	} elseif ( ! is_array( $args ) ) {
+		$args = array();
+	}
+	return array_merge( $defaults, $args );
+}
+
+function wp_json_encode( $data ) {
+	return json_encode( $data );
+}
+
+function wp_register_script( $handle, $src = '', $deps = array(), $ver = false, $args = array() ) {
+	$GLOBALS['taxlane_wp_test']['registered_scripts'][ $handle ] = compact( 'src', 'deps', 'ver', 'args' );
+	return true;
+}
+
+function wp_register_style( $handle, $src = '', $deps = array(), $ver = false ) {
+	$GLOBALS['taxlane_wp_test']['registered_styles'][ $handle ] = compact( 'src', 'deps', 'ver' );
+	return true;
+}
+
+function wp_localize_script( $handle, $object_name, $l10n ) {
+	$GLOBALS['taxlane_wp_test']['localized_scripts'][ $handle ][ $object_name ] = $l10n;
+	return true;
+}
+
+function register_block_type( $block_type, $args = array() ) {
+	$GLOBALS['taxlane_wp_test']['registered_blocks'][] = compact( 'block_type', 'args' );
+	return true;
 }

@@ -30,6 +30,7 @@ define( 'TAXLANE_CALCULATORS_URL', plugin_dir_url( __FILE__ ) );
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-catalog.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-shortcode.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-settings-page.php';
+require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';
 
 register_activation_hook( __FILE__, 'taxlane_calculators_activate' );
 register_deactivation_hook( __FILE__, 'taxlane_calculators_deactivate' );
@@ -61,5 +62,6 @@ add_action(
 	function () {
 		TaxLane_Shortcode::init();
 		TaxLane_Settings_Page::init();
+		TaxLane_Block::init();
 	}
 );
