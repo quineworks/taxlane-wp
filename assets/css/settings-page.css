@@ -6,6 +6,38 @@
  * un-enqueued inline style. Same enqueued-asset pattern
  * assets/css/block-editor.css already uses for the block editor.
  */
+.taxlane-settings-page__brand-bar {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	max-width: 800px;
+	padding: 16px 0 14px;
+	margin-bottom: 20px;
+	border-bottom: 3px solid #0b8457;
+}
+
+.taxlane-settings-page__brand-mark {
+	display: flex;
+	flex: none;
+	color: #1e1e1e;
+}
+
+.taxlane-settings-page__brand-wordmark {
+	font-size: 15px;
+	font-weight: 700;
+	color: #1e1e1e;
+	letter-spacing: -0.01em;
+}
+
+.taxlane-settings-page__brand-sep {
+	color: #c3c4c7;
+}
+
+.taxlane-settings-page__brand-page-name {
+	font-size: 15px;
+	color: #50575e;
+}
+
 .taxlane-settings-page__empty {
 	margin-top: 16px;
 }
@@ -15,7 +47,57 @@
 	max-width: 800px;
 }
 
+.taxlane-shortcode-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
 .taxlane-shortcode-input {
-	width: 100%;
+	flex: 1;
+	min-width: 0;
 	font-family: monospace;
+}
+
+.taxlane-shortcode-copy-button {
+	display: flex;
+	flex: none;
+	align-items: center;
+	justify-content: center;
+	width: 30px;
+	height: 30px;
+	padding: 0;
+	color: #50575e;
+	background: #fff;
+	border: 1px solid #c3c4c7;
+	border-radius: 3px;
+	cursor: pointer;
+}
+
+.taxlane-shortcode-copy-button:hover {
+	color: #0b8457;
+	border-color: #0b8457;
+}
+
+.taxlane-shortcode-copy-button:focus-visible {
+	outline: 2px solid #0b8457;
+	outline-offset: 2px;
+}
+
+.taxlane-shortcode-copy-button.is-copied {
+	color: #0b8457;
+	background: #e6f4ee;
+	border-color: #0b8457;
+}
+
+.taxlane-shortcode-copy-button__icon--check {
+	display: none;
+}
+
+.taxlane-shortcode-copy-button.is-copied .taxlane-shortcode-copy-button__icon--copy {
+	display: none;
+}
+
+.taxlane-shortcode-copy-button.is-copied .taxlane-shortcode-copy-button__icon--check {
+	display: block;
 }

@@ -78,6 +78,20 @@ class TaxLane_Settings_Page {
 			true
 		);
 
+		// Strings the copy-to-clipboard button's "copied" success state
+		// swaps its aria-label to/from (tax-lane#3528) -- localized rather
+		// than hardcoded in the no-build settings-page.js so they stay
+		// translatable, same wp_localize_script() pattern
+		// class-taxlane-block.php already uses for block-editor.js.
+		wp_localize_script(
+			self::SCRIPT_HANDLE,
+			'taxlaneSettingsPageL10n',
+			array(
+				'copyShortcode' => __( 'Copy shortcode', 'taxlane-calculators' ),
+				'copied'        => __( 'Copied!', 'taxlane-calculators' ),
+			)
+		);
+
 		wp_enqueue_style(
 			self::STYLE_HANDLE,
 			TAXLANE_CALCULATORS_URL . 'assets/css/settings-page.css',
@@ -178,6 +192,19 @@ class TaxLane_Settings_Page {
 		$catalog = TaxLane_Catalog::get_cached();
 		?>
 		<div class="wrap">
+			<div class="taxlane-settings-page__brand-bar">
+				<span class="taxlane-settings-page__brand-mark" aria-hidden="true">
+					<svg width="20" height="20" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+						<rect x="6" y="23" width="5" height="9" rx="1.5" fill="currentColor" />
+						<rect x="13.5" y="18" width="5" height="14" rx="1.5" fill="currentColor" />
+						<rect x="21" y="12" width="5" height="20" rx="1.5" fill="#0B8457" />
+					</svg>
+				</span>
+				<span class="taxlane-settings-page__brand-wordmark"><?php esc_html_e( 'TaxLane', 'taxlane-calculators' ); ?></span>
+				<span class="taxlane-settings-page__brand-sep" aria-hidden="true">&rsaquo;</span>
+				<span class="taxlane-settings-page__brand-page-name"><?php esc_html_e( 'Settings', 'taxlane-calculators' ); ?></span>
+			</div>
+
 			<h1><?php esc_html_e( 'TaxLane Calculators', 'taxlane-calculators' ); ?></h1>
 			<p><?php esc_html_e( 'Copy a shortcode below onto any page or post to embed that calculator.', 'taxlane-calculators' ); ?></p>
 
@@ -217,13 +244,28 @@ class TaxLane_Settings_Page {
 									</select>
 								</td>
 								<td>
-									<input
-										type="text"
-										readonly="readonly"
-										onclick="this.select();"
-										class="taxlane-shortcode-input"
-										value="<?php echo esc_attr( self::shortcode_for( $calculator['id'] ) ); ?>"
-									/>
+									<div class="taxlane-shortcode-row">
+										<input
+											type="text"
+											readonly="readonly"
+											onclick="this.select();"
+											class="taxlane-shortcode-input"
+											value="<?php echo esc_attr( self::shortcode_for( $calculator['id'] ) ); ?>"
+										/>
+										<button
+											type="button"
+											class="taxlane-shortcode-copy-button"
+											aria-label="<?php echo esc_attr( __( 'Copy shortcode', 'taxlane-calculators' ) ); ?>"
+										>
+											<svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--copy" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+												<rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" />
+												<rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="#fff" />
+											</svg>
+											<svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--check" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+												<path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+											</svg>
+										</button>
+									</div>
 								</td>
 							</tr>
 						<?php endforeach; ?>
