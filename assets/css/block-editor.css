@@ -3,21 +3,54 @@
  * Deliberately simple -- this card is never the published page's actual
  * output (that's the shared TaxLane_Shortcode::render() iframe markup),
  * just a stand-in shown while editing.
+ *
+ * Candidate C -- "native pattern" (taxlane-wp#61/#62, tax-lane#3479):
+ * icon-in-a-circle + bold title + description, the same convention core
+ * blocks like Embed use for their own placeholders. Geometry/colors below
+ * are byte-identical to
+ * taxlane-wp:docs/design/gutenberg-block-placeholder/candidate-c-native-pattern.html.
  */
 .taxlane-calculator-block-placeholder {
-	padding: 24px;
+	padding: 40px 24px;
 	text-align: center;
 	background: #f6f7f7;
 	border: 1px dashed #c3c4c7;
-	border-radius: 8px;
+	border-radius: 4px;
+}
+
+.taxlane-calculator-block-placeholder__icon {
+	width: 56px;
+	height: 56px;
+	border-radius: 50%;
+	background: #0b8457;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0 auto 16px;
 }
 
 .taxlane-calculator-block-placeholder__title {
-	margin: 0 0 4px;
+	margin: 0 0 6px;
+	font-size: 15px;
 	font-weight: 600;
+	color: #1e1e1e;
 }
 
 .taxlane-calculator-block-placeholder__note {
-	margin: 0;
+	margin: 0 0 16px;
+	font-size: 13px;
 	color: #646970;
+	max-width: 380px;
+	margin-left: auto;
+	margin-right: auto;
+}
+
+.taxlane-calculator-block-placeholder__link {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	font-size: 13px;
+	font-weight: 600;
+	color: #0b8457;
+	text-decoration: none;
 }

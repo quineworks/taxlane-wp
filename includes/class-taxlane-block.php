@@ -43,11 +43,17 @@ class TaxLane_Block {
 		// type"/"Locale" dropdowns -- same cached data the shortcode's
 		// render() and the Settings page already read, no second fetch and
 		// no new endpoint (per the spec's single-source-of-truth
-		// requirement).
+		// requirement). `siteUrl` rides along so the placeholder card's
+		// "Preview on taxlane.ng" link can build `siteUrl + calculator.path`
+		// -- the same URL pattern TaxLane_Shortcode::render() already uses
+		// for the embed iframe `src`, not a guessed route.
 		wp_localize_script(
 			self::SCRIPT_HANDLE,
 			'taxlaneBlockCatalog',
-			array( 'calculators' => self::catalog_for_editor() )
+			array(
+				'calculators' => self::catalog_for_editor(),
+				'siteUrl'     => TaxLane_Shortcode::SITE_URL,
+			)
 		);
 
 		wp_register_style(

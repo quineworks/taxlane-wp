@@ -124,6 +124,14 @@ final class TaxLaneBlockTest extends TestCase {
 		self::assertSame( TaxLane_Catalog::get_cached()['calculators'], $localized['calculators'] );
 	}
 
+	public function test_register_localizes_the_site_url_the_placeholder_cards_preview_link_needs(): void {
+		TaxLane_Block::register();
+
+		$localized = $GLOBALS['taxlane_wp_test']['localized_scripts']['taxlane-calculators-block-editor']['taxlaneBlockCatalog'];
+
+		self::assertSame( TaxLane_Shortcode::SITE_URL, $localized['siteUrl'] );
+	}
+
 	public function test_register_registers_the_block_type_with_this_classs_render_callback(): void {
 		TaxLane_Block::register();
 
