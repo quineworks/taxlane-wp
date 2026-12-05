@@ -1,0 +1,21 @@
+/**
+ * Enqueued only on Settings → TaxLane Calculators
+ * (class-taxlane-settings-page.php::enqueue_assets()) -- styles that used
+ * to be inline style="..." attributes directly on render_page()'s markup,
+ * moved here so Plugin Check's Performance category stops flagging
+ * un-enqueued inline style. Same enqueued-asset pattern
+ * assets/css/block-editor.css already uses for the block editor.
+ */
+.taxlane-settings-page__empty {
+	margin-top: 16px;
+}
+
+.taxlane-settings-page__table {
+	margin-top: 16px;
+	max-width: 800px;
+}
+
+.taxlane-shortcode-input {
+	width: 100%;
+	font-family: monospace;
+}

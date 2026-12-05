@@ -8,6 +8,41 @@ final class TaxLaneSettingsPageTest extends TestCase {
 		taxlane_wp_test_reset();
 	}
 
+	public function test_render_page_has_no_inline_script_tag(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = true;
+
+		ob_start();
+		TaxLane_Settings_Page::render_page();
+		$html = ob_get_clean();
+
+		self::assertStringNotContainsString( '<script', $html );
+		self::assertStringNotContainsString( 'style=', $html );
+	}
+
+	public function test_enqueue_assets_registers_script_and_style_only_on_own_settings_page(): void {
+		$hook_suffix = TaxLane_Settings_Page::add_menu();
+
+		TaxLane_Settings_Page::enqueue_assets( $hook_suffix );
+
+		self::assertArrayHasKey(
+			TaxLane_Settings_Page::SCRIPT_HANDLE,
+			$GLOBALS['taxlane_wp_test']['enqueued_scripts']
+		);
+		self::assertArrayHasKey(
+			TaxLane_Settings_Page::STYLE_HANDLE,
+			$GLOBALS['taxlane_wp_test']['enqueued_styles']
+		);
+	}
+
+	public function test_enqueue_assets_does_nothing_on_a_different_admin_page(): void {
+		TaxLane_Settings_Page::add_menu();
+
+		TaxLane_Settings_Page::enqueue_assets( 'some-other-page' );
+
+		self::assertSame( array(), $GLOBALS['taxlane_wp_test']['enqueued_scripts'] );
+		self::assertSame( array(), $GLOBALS['taxlane_wp_test']['enqueued_styles'] );
+	}
+
 	public function test_notice_for_refresh_result_success(): void {
 		$notice = TaxLane_Settings_Page::notice_for_refresh_result( true );
 

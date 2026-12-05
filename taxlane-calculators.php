@@ -5,12 +5,13 @@
  * Description:       Embed TaxLane's free Nigeria tax calculators (PAYE, VAT, CIT, Land Use Charge, and more) on any page with a single shortcode.
  * Version:           1.0.0
  * Requires at least: 5.8
- * Requires PHP:      7.4
+ * Requires PHP:      8.3
  * Author:            TaxLane
  * Author URI:        https://taxlane.ng
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       taxlane-calculators
+ * Domain Path:       /languages
  *
  * tax-lane#2706 (2/3 of tax-lane#2692's WordPress plugin build, spec
  * docs/product/wordpress-calculator-plugin.md Parts B+C). #2705 (1/3)

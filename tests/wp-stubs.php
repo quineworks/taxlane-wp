@@ -38,6 +38,7 @@ function taxlane_wp_test_reset() {
 		'current_user_can'     => array(),
 		'enqueued_scripts'     => array(),
 		'enqueue_script_calls' => array(),
+		'enqueued_styles'      => array(),
 		'scheduled'            => array(),
 		'redirected_to'        => null,
 		'http_response'        => null,
@@ -160,6 +161,10 @@ function add_action( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
 function wp_enqueue_script( $handle, $src = '', $deps = array(), $ver = false, $in_footer = false ) {
 	$GLOBALS['taxlane_wp_test']['enqueued_scripts'][ $handle ] = compact( 'src', 'deps', 'ver', 'in_footer' );
 	$GLOBALS['taxlane_wp_test']['enqueue_script_calls'][]      = $handle;
+}
+
+function wp_enqueue_style( $handle, $src = '', $deps = array(), $ver = false ) {
+	$GLOBALS['taxlane_wp_test']['enqueued_styles'][ $handle ] = compact( 'src', 'deps', 'ver' );
 }
 
 function plugin_dir_path( $file ) {

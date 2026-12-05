@@ -16,6 +16,11 @@ class TaxLane_Settings_Page {
 	const PAGE_SLUG        = 'taxlane-calculators';
 	const REFRESH_ACTION   = 'taxlane_calculators_refresh';
 	const NOTICE_TRANSIENT = 'taxlane_calculators_refresh_notice';
+	const SCRIPT_HANDLE    = 'taxlane-calculators-settings-page';
+	const STYLE_HANDLE     = 'taxlane-calculators-settings-page';
+
+	/** @var string Set by add_menu() to whatever add_options_page() returns, so enqueue_assets() can gate on it. */
+	private static $hook_suffix = '';
 
 	// Display labels for the per-calculator language dropdown (tax-
 	// lane#2836, spec docs/product/embed-widget-locale-selection.md) --
@@ -34,15 +39,50 @@ class TaxLane_Settings_Page {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_post_' . self::REFRESH_ACTION, array( __CLASS__, 'handle_refresh' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'maybe_render_notice' ) );
+		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 	}
 
+	/**
+	 * @return string|false The hook suffix add_options_page() assigned this page, for enqueue_assets() to gate on.
+	 */
 	public static function add_menu() {
-		add_options_page(
+		self::$hook_suffix = add_options_page(
 			__( 'TaxLane Calculators', 'taxlane-calculators' ),
 			__( 'TaxLane Calculators', 'taxlane-calculators' ),
 			'manage_options',
 			self::PAGE_SLUG,
 			array( __CLASS__, 'render_page' )
+		);
+
+		return self::$hook_suffix;
+	}
+
+	/**
+	 * Enqueued only on this plugin's own settings screen -- Plugin
+	 * Check's Performance category flags admin assets loaded on every
+	 * wp-admin page, not just the one that uses them. $hook_suffix is the
+	 * exact value add_menu() above just got back from add_options_page().
+	 *
+	 * @param string $hook_suffix
+	 */
+	public static function enqueue_assets( $hook_suffix ) {
+		if ( self::$hook_suffix !== $hook_suffix ) {
+			return;
+		}
+
+		wp_enqueue_script(
+			self::SCRIPT_HANDLE,
+			TAXLANE_CALCULATORS_URL . 'assets/js/settings-page.js',
+			array(),
+			TAXLANE_CALCULATORS_VERSION,
+			true
+		);
+
+		wp_enqueue_style(
+			self::STYLE_HANDLE,
+			TAXLANE_CALCULATORS_URL . 'assets/css/settings-page.css',
+			array(),
+			TAXLANE_CALCULATORS_VERSION
 		);
 	}
 
@@ -148,11 +188,11 @@ class TaxLane_Settings_Page {
 			</form>
 
 			<?php if ( empty( $catalog['calculators'] ) ) : ?>
-				<p style="margin-top:16px;">
+				<p class="taxlane-settings-page__empty">
 					<?php esc_html_e( 'No calculators loaded yet — click "Refresh calculator list" above.', 'taxlane-calculators' ); ?>
 				</p>
 			<?php else : ?>
-				<table class="widefat striped" style="margin-top:16px;max-width:800px;">
+				<table class="widefat striped taxlane-settings-page__table">
 					<thead>
 						<tr>
 							<th><?php esc_html_e( 'Calculator', 'taxlane-calculators' ); ?></th>
@@ -183,21 +223,12 @@ class TaxLane_Settings_Page {
 										onclick="this.select();"
 										class="taxlane-shortcode-input"
 										value="<?php echo esc_attr( self::shortcode_for( $calculator['id'] ) ); ?>"
-										style="width:100%;font-family:monospace;"
 									/>
 								</td>
 							</tr>
 						<?php endforeach; ?>
 					</tbody>
 				</table>
-				<script>
-				document.querySelectorAll( '.taxlane-locale-select' ).forEach( function ( select ) {
-					select.addEventListener( 'change', function () {
-						var input = select.closest( 'tr' ).querySelector( '.taxlane-shortcode-input' );
-						input.value = select.options[ select.selectedIndex ].dataset.shortcode;
-					} );
-				} );
-				</script>
 				<?php if ( $catalog['updatedAt'] ) : ?>
 					<p class="description">
 						<?php

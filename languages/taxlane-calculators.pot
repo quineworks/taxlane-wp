@@ -1,0 +1,180 @@
+# Copyright (C) 2026 TaxLane
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"POT-Creation-Date: 2026-12-05T04:58:16+00:00\n"
+"Project-Id-Version: TaxLane Nigeria Tax Calculators 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/taxlane-calculators\n"
+"X-Domain: taxlane-calculators\n"
+"X-Generator: WP-CLI 3.0.1\n"
+
+#. Plugin Name of the plugin
+#: taxlane-calculators.php:3
+msgid "TaxLane Nigeria Tax Calculators"
+msgstr ""
+
+#. Plugin URI of the plugin
+#: taxlane-calculators.php:4
+msgid "https://taxlane.ng/developers"
+msgstr ""
+
+#. Description of the plugin
+#: taxlane-calculators.php:5
+msgid "Embed TaxLane's free Nigeria tax calculators (PAYE, VAT, CIT, Land Use Charge, and more) on any page with a single shortcode."
+msgstr ""
+
+#. Author of the plugin
+#: taxlane-calculators.php:9
+msgid "TaxLane"
+msgstr ""
+
+#. Author URI of the plugin
+#: taxlane-calculators.php:10
+msgid "https://taxlane.ng"
+msgstr ""
+
+#. translators: %d: the HTTP status code the catalog endpoint returned.
+#: includes/class-taxlane-catalog.php:99
+#, php-format
+msgid "TaxLane catalog endpoint returned HTTP %d."
+msgstr ""
+
+#: includes/class-taxlane-catalog.php:108
+msgid "TaxLane catalog endpoint returned an unexpected response shape."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:50
+#: includes/class-taxlane-settings-page.php:51
+#: includes/class-taxlane-settings-page.php:181
+msgid "TaxLane Calculators"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:97
+msgid "You do not have permission to do this."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:122
+msgid "Couldn't refresh — showing last cached list."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:126
+msgid "Calculator list refreshed."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:182
+msgid "Copy a shortcode below onto any page or post to embed that calculator."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:187
+msgid "Refresh calculator list"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:192
+msgid "No calculators loaded yet — click \"Refresh calculator list\" above."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:198
+msgid "Calculator"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:199
+#: assets/js/block-editor.js:169
+msgid "Language"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:200
+msgid "Shortcode"
+msgstr ""
+
+#. translators: %s: ISO date the catalog was last updated on taxlane.ng.
+#: includes/class-taxlane-settings-page.php:237
+#, php-format
+msgid "Catalog last updated: %s"
+msgstr ""
+
+#. translators: %s: the invalid calculator type the author typed into the shortcode.
+#: includes/class-taxlane-shortcode.php:130
+#, php-format
+msgid "TaxLane: unknown calculator type \"%s\" — check taxlane.ng/embeddable-calculators.json for valid ids. (Only visible to logged-in editors.)"
+msgstr ""
+
+#. translators: %s: the unsupported locale code the author typed into the shortcode.
+#: includes/class-taxlane-shortcode.php:145
+#, php-format
+msgid "TaxLane: this calculator isn't available in locale \"%s\" yet — showing English. (Only visible to logged-in editors.)"
+msgstr ""
+
+#: assets/js/block-editor.js:108
+msgid "TaxLane Calculator"
+msgstr ""
+
+#: assets/js/block-editor.js:110
+msgid "Couldn’t load the calculator list. Refresh it from Settings → TaxLane Calculators, then reload this editor."
+msgstr ""
+
+#: assets/js/block-editor.js:147
+msgid "Calculator settings"
+msgstr ""
+
+#: assets/js/block-editor.js:149
+msgid "Calculator type"
+msgstr ""
+
+#: assets/js/block-editor.js:157
+msgid "Theme"
+msgstr ""
+
+#: assets/js/block-editor.js:160
+msgid "Auto"
+msgstr ""
+
+#: assets/js/block-editor.js:161
+msgid "Light"
+msgstr ""
+
+#: assets/js/block-editor.js:162
+msgid "Dark"
+msgstr ""
+
+#: assets/js/block-editor.js:178
+msgid "Height (px)"
+msgstr ""
+
+#: assets/js/block-editor.js:216
+msgid "This card is a placeholder — the live calculator renders once the page is published."
+msgstr ""
+
+#: assets/js/block-editor.js:226
+msgid "Preview on taxlane.ng ↗"
+msgstr ""
+
+#: block.json
+msgctxt "block title"
+msgid "TaxLane Calculator"
+msgstr ""
+
+#: block.json
+msgctxt "block description"
+msgid "Embed a free TaxLane Nigeria tax calculator (PAYE, VAT, CIT, Land Use Charge, and more)."
+msgstr ""
+
+#: block.json
+msgctxt "block keyword"
+msgid "tax calculator"
+msgstr ""
+
+#: block.json
+msgctxt "block keyword"
+msgid "PAYE"
+msgstr ""
+
+#: block.json
+msgctxt "block keyword"
+msgid "calculator"
+msgstr ""
