@@ -51,7 +51,7 @@ Logged-in users who can edit the page see a clear admin-only notice naming the i
 
 = Where does the calculator list come from? =
 
-The plugin fetches its calculator list from `taxlane.ng/embeddable-calculators.json` and caches it for 24 hours, so new calculators TaxLane publishes show up automatically without a plugin update.
+See "External Services" below for what's fetched, when, and why.
 
 = Can I use more than one calculator on the same page? =
 
@@ -60,6 +60,24 @@ Yes — add as many `[taxlane_calculator]` shortcodes as you like; each resizes 
 = Can I embed a calculator in a language other than English? =
 
 Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to the shortcode, e.g. `[taxlane_calculator type="paye" locale="ha"]`. Omit it for English. Every calculator in the catalog currently supports all four languages.
+
+== External Services ==
+
+This plugin contacts the TaxLane (taxlane.ng) service in two ways. TaxLane is the same organization that publishes this plugin, not an unrelated third party.
+
+**The embedded calculator**
+
+Every `[taxlane_calculator]` shortcode or TaxLane Calculator block loads the chosen calculator directly from `taxlane.ng` in the visitor's own browser via an iframe — this is the plugin's core function, not an incidental side effect. No data is sent to this plugin's author beyond what the visitor's browser sends TaxLane directly by loading that page, the same as visiting taxlane.ng itself.
+
+Terms of use: https://taxlane.ng/terms
+Privacy policy: https://taxlane.ng/privacy
+
+**The calculator list fetch**
+
+The plugin's server-side code makes an unauthenticated `GET` request to the public endpoint `https://taxlane.ng/embeddable-calculators.json` to keep the shortcode's and block's valid `type` list in sync with TaxLane's own published calculators, without requiring a plugin update. No user-specific or site-specific data is sent with this request. It runs on plugin activation, once daily via a scheduled `wp_cron` event, and whenever an administrator clicks "Refresh calculator list" on the Settings → TaxLane Calculators page.
+
+Terms of use: https://taxlane.ng/terms
+Privacy policy: https://taxlane.ng/privacy
 
 == Screenshots ==
 
