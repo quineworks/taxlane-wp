@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#f0f0f1;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  .canvas{width:900px;padding:20px;box-sizing:border-box;}
+
+  .wrap h1{
+    display:flex;align-items:center;gap:8px;
+    font-size:23px;font-weight:400;margin:0 0 8px;color:#1d2327;
+  }
+  .wrap h1 .mark{display:flex;flex:none;}
+  .page-title-action{
+    font-size:12px;font-weight:500;margin-left:10px;
+    padding:5px 10px;border-radius:3px;cursor:pointer;
+    border:1px solid #0B8457;background:#fff;color:#0B8457;
+    vertical-align:middle;
+  }
+  .page-title-action:hover{background:#e6f4ee;}
+  .page-title-action:focus-visible{outline:2px solid #0B8457;outline-offset:2px;}
+  .wrap p.desc{margin:0 0 14px;color:#50575e;font-size:14px;}
+
+  .scroll-wrap{
+    max-height:280px;overflow-y:auto;
+    border:1px solid #dcdcde;border-radius:4px;background:#fff;
+  }
+  table.taxlane-table{width:100%;border-collapse:collapse;}
+  table.taxlane-table thead th{
+    position:sticky;top:0;z-index:1;
+    text-align:left;font-size:13px;font-weight:600;color:#fff;
+    padding:9px 14px;background:#0B8457;
+  }
+  table.taxlane-table td{
+    padding:9px 14px;font-size:13px;color:#1d2327;border-bottom:1px solid #f0f0f1;
+  }
+  table.taxlane-table tr:nth-child(even) td{background:#fbfbfc;}
+  table.taxlane-table tr:hover td{background:#e6f4ee;}
+  table.taxlane-table input{
+    width:100%;box-sizing:border-box;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;
+    padding:5px 7px;border-radius:3px;border:1px solid #c3c4c7;background:#f6f7f7;
+  }
+
+  .footer-note{margin:12px 0 0;font-size:12.5px;color:#787c82;}
+
+  .state-strip{display:flex;gap:18px;margin-top:28px;flex-wrap:wrap;}
+  .state-card{background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:14px;}
+  .state-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#787c82;margin:0 0 8px;}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="wrap">
+    <h1>
+      <span class="mark">
+        <svg width="20" height="20" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6"    y="23" width="5" height="9"  rx="1.5" fill="#1e1e1e"/>
+          <rect x="13.5" y="18" width="5" height="14" rx="1.5" fill="#1e1e1e"/>
+          <rect x="21"   y="12" width="5" height="20" rx="1.5" fill="#0B8457"/>
+        </svg>
+      </span>
+      TaxLane Calculators
+      <button class="page-title-action"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:2px;"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.3h-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh calculator list</button>
+    </h1>
+    <p class="desc">Copy a shortcode below onto any page or post to embed that calculator. Scroll for all 31 &mdash; the column headers stay put.</p>
+
+    <div class="scroll-wrap" id="scrollwrap">
+      <table class="taxlane-table">
+        <thead><tr><th style="width:42%">Calculator</th><th style="width:16%">Language</th><th>Shortcode</th></tr></thead>
+        <tbody>
+          <tr><td>Nigeria PAYE Calculator 2026</td><td>English</td><td><input readonly value='[taxlane_calculator type="paye"]'></td></tr>
+          <tr><td>Nigeria VAT Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="vat"]'></td></tr>
+          <tr><td>Presumptive Tax Calculator Nigeria</td><td>English</td><td><input readonly value='[taxlane_calculator type="presumptive"]'></td></tr>
+          <tr><td>CIT Calculator Nigeria &mdash; Eligibility &amp; Capital Allowances</td><td>English</td><td><input readonly value='[taxlane_calculator type="cit"]'></td></tr>
+          <tr><td>Nigeria Withholding Tax (WHT) Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="wht"]'></td></tr>
+          <tr><td>Employer Cost of Employment Calculator Nigeria</td><td>English</td><td><input readonly value='[taxlane_calculator type="employer-cost"]'></td></tr>
+          <tr><td>Nigeria Capital Gains Tax (CGT) &amp; Crypto Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="cgt"]'></td></tr>
+          <tr><td>Nigeria Stamp Duty Calculator 2026</td><td>English</td><td><input readonly value='[taxlane_calculator type="stamp-duty"]'></td></tr>
+          <tr><td>Self-Employed Direct Assessment Tax Calculator Nigeria</td><td>English</td><td><input readonly value='[taxlane_calculator type="direct-assessment"]'></td></tr>
+          <tr><td>Lagos Land Use Charge Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="lagos-land-use-charge"]'></td></tr>
+          <tr><td>Ogun Land Use &amp; Amenities Charge (LUAC) Checker</td><td>English</td><td><input readonly value='[taxlane_calculator type="ogun-luac"]'></td></tr>
+          <tr><td>Oyo Land Use Charge Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="oyo-land-use-charge"]'></td></tr>
+          <tr><td>Kano Land Use Charge Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="kano-land-use-charge"]'></td></tr>
+          <tr><td>Ondo Land Use Charge Checker</td><td>English</td><td><input readonly value='[taxlane_calculator type="ondo-land-use-charge"]'></td></tr>
+          <tr><td>Enugu Land Use Charge Checker</td><td>English</td><td><input readonly value='[taxlane_calculator type="enugu-land-use-charge"]'></td></tr>
+          <tr><td>Edo Land Use Charge Calculator</td><td>English</td><td><input readonly value='[taxlane_calculator type="edo-land-use-charge"]'></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="footer-note">Catalog last updated: 2026-12-05</p>
+  </div>
+
+  <div class="state-strip">
+    <div class="state-card">
+      <p class="state-label">Refresh button &mdash; default</p>
+      <h1 style="font-size:16px;"><button class="page-title-action"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:2px;"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.3h-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button></h1>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Refresh button &mdash; hover</p>
+      <h1 style="font-size:16px;"><button class="page-title-action" style="background:#e6f4ee;"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:2px;"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.3h-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button></h1>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Refresh button &mdash; focus</p>
+      <h1 style="font-size:16px;"><button class="page-title-action" style="outline:2px solid #0B8457;outline-offset:2px;"><svg width="11" height="11" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:2px;"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.3h-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh</button></h1>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Row &mdash; hover</p>
+      <table class="taxlane-table" style="width:300px;"><tbody><tr style="background:#e6f4ee;"><td style="background:#e6f4ee;">Nigeria VAT Calculator</td></tr></tbody></table>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Empty (no catalog yet)</p>
+      <div style="width:260px;padding:14px;border:1px dashed #c3c4c7;border-radius:4px;background:#f6f7f7;text-align:center;">
+        <p style="margin:0;font-size:13px;color:#50575e;">No calculators loaded yet.</p>
+      </div>
+    </div>
+  </div>
+</div>
+<script>
+  window.addEventListener('load', function () {
+    var el = document.getElementById('scrollwrap');
+    el.scrollTop = 220;
+  });
+</script>
+</body>
+</html>
