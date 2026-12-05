@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#f0f0f1;
+    font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+  .canvas{width:900px;padding:28px;box-sizing:border-box;}
+
+  .header{display:flex;align-items:center;gap:12px;margin-bottom:4px;}
+  .header .mark-tile{
+    width:36px;height:36px;border-radius:8px;background:#0B8457;
+    display:flex;align-items:center;justify-content:center;flex:none;
+  }
+  .header h1{margin:0;font-size:21px;font-weight:700;color:#1d2327;}
+  .desc{margin:6px 0 18px 48px;color:#50575e;font-size:14px;}
+
+  .toolbar{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px 48px;}
+  .count-pill{
+    font-size:12px;font-weight:600;color:#086B41;background:#e6f4ee;
+    border-radius:999px;padding:4px 10px;
+  }
+  .button{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:13px;font-weight:600;line-height:1;
+    padding:8px 14px;border-radius:4px;cursor:pointer;
+    border:none;background:#0B8457;color:#fff;
+  }
+  .button:hover{background:#086B41;}
+  .button:focus-visible{outline:2px solid #086B41;outline-offset:2px;}
+
+  .cards{display:flex;flex-direction:column;gap:10px;margin-left:48px;}
+  .card{
+    background:#fff;border:1px solid #dcdcde;border-left:3px solid #0B8457;
+    border-radius:6px;padding:14px 16px;
+    display:flex;align-items:center;gap:16px;
+  }
+  .card:hover{box-shadow:0 2px 6px rgba(0,0,0,0.06);border-left-color:#086B41;}
+  .card .name{flex:1 1 auto;min-width:0;font-size:14px;font-weight:600;color:#1d2327;}
+  .card .lang{flex:none;width:130px;}
+  .card select{width:100%;font-size:13px;padding:5px 8px;border-radius:4px;border:1px solid #8c8f94;}
+  .card .shortcode{flex:1 1 320px;display:flex;align-items:center;gap:8px;min-width:0;}
+  .card .shortcode code{
+    flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12.5px;
+    background:#f6f7f7;border:1px solid #e2e4e7;border-radius:4px;padding:7px 9px;color:#1d2327;
+  }
+  .copy-chip{
+    flex:none;display:flex;align-items:center;gap:4px;
+    font-size:12px;font-weight:600;color:#0B8457;background:#e6f4ee;
+    border:none;border-radius:4px;padding:7px 10px;cursor:pointer;
+  }
+  .copy-chip:hover{background:#d3ece0;}
+  .copy-chip:focus-visible{outline:2px solid #0B8457;outline-offset:2px;}
+  .copy-chip.copied{background:#0B8457;color:#fff;}
+
+  .footer-note{margin:16px 0 0 48px;font-size:12.5px;color:#787c82;}
+
+  .state-strip{display:flex;gap:18px;margin-top:30px;flex-wrap:wrap;}
+  .state-card{background:#fff;border:1px solid #dcdcde;border-radius:4px;padding:14px;}
+  .state-label{font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;color:#787c82;margin:0 0 8px;}
+</style>
+</head>
+<body>
+<div class="canvas">
+  <div class="header">
+    <span class="mark-tile">
+      <svg width="18" height="18" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+        <rect x="6"    y="23" width="5" height="9"  rx="1.5" fill="#ffffff" fill-opacity="0.72"/>
+        <rect x="13.5" y="18" width="5" height="14" rx="1.5" fill="#ffffff" fill-opacity="0.72"/>
+        <rect x="21"   y="12" width="5" height="20" rx="1.5" fill="#ffffff"/>
+      </svg>
+    </span>
+    <h1>TaxLane Calculators</h1>
+  </div>
+  <p class="desc">Copy a shortcode below onto any page or post to embed that calculator.</p>
+
+  <div class="toolbar">
+    <span class="count-pill" style="margin-left:48px;">31 calculators &middot; 5 languages</span>
+    <button class="button"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:3px;"><path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9M13.5 2.5v3.3h-3.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Refresh calculator list</button>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <span class="name">Nigeria PAYE Calculator 2026</span>
+      <span class="lang"><select><option>English</option></select></span>
+      <span class="shortcode"><code>[taxlane_calculator type="paye"]</code><button class="copy-chip"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:3px;"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Copy</button></span>
+    </div>
+    <div class="card">
+      <span class="name">Nigeria VAT Calculator</span>
+      <span class="lang"><select><option>English</option></select></span>
+      <span class="shortcode"><code>[taxlane_calculator type="vat"]</code><button class="copy-chip copied"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:3px;"><path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Copied</button></span>
+    </div>
+    <div class="card">
+      <span class="name">CIT Calculator Nigeria &mdash; Eligibility &amp; Capital Allowances</span>
+      <span class="lang"><select><option>English</option></select></span>
+      <span class="shortcode"><code>[taxlane_calculator type="cit"]</code><button class="copy-chip"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:3px;"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Copy</button></span>
+    </div>
+    <div class="card">
+      <span class="name">Lagos Land Use Charge Calculator</span>
+      <span class="lang"><select><option>Yor&ugrave;b&aacute;</option></select></span>
+      <span class="shortcode"><code>[taxlane_calculator type="lagos-land-use-charge" locale="yo"]</code><button class="copy-chip"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:3px;"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>Copy</button></span>
+    </div>
+  </div>
+
+  <p class="footer-note">Catalog last updated: 2026-12-05</p>
+
+  <div class="state-strip">
+    <div class="state-card">
+      <p class="state-label">Card &mdash; default</p>
+      <div class="card" style="width:320px;"><span class="name">Nigeria VAT</span><span class="shortcode"><code>[...vat]</code><button class="copy-chip"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></span></div>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Card &mdash; hover</p>
+      <div class="card" style="width:320px;box-shadow:0 2px 6px rgba(0,0,0,0.06);border-left-color:#086B41;"><span class="name">Nigeria VAT</span><span class="shortcode"><code>[...vat]</code><button class="copy-chip"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></span></div>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Copy chip &mdash; focus</p>
+      <div class="card" style="width:320px;"><span class="name">Nigeria VAT</span><span class="shortcode"><code>[...vat]</code><button class="copy-chip" style="outline:2px solid #0B8457;outline-offset:2px;"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4"/><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg></button></span></div>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Copy chip &mdash; copied</p>
+      <div class="card" style="width:320px;"><span class="name">Nigeria VAT</span><span class="shortcode"><code>[...vat]</code><button class="copy-chip copied"><svg width="12" height="12" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" style="vertical-align:-1px;margin-right:3px;"><path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Copied</button></span></div>
+    </div>
+    <div class="state-card">
+      <p class="state-label">Empty (no catalog yet)</p>
+      <div style="width:280px;padding:16px;border:1px dashed #c3c4c7;border-radius:6px;background:#f6f7f7;text-align:center;">
+        <p style="margin:0;font-size:13px;color:#50575e;">No calculators loaded yet &mdash; click &ldquo;Refresh calculator list&rdquo; above.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</body>
+</html>
