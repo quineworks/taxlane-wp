@@ -146,6 +146,53 @@ final class TaxLaneShortcodeTest extends TestCase {
 		self::assertStringContainsString( 'isn&#039;t available in locale', $html );
 	}
 
+	/**
+	 * taxlane-wp#69 -- spec docs/product/wordpress-plugin-sitewide-defaults.md.
+	 */
+	public function test_site_default_theme_and_locale_apply_when_the_instance_omits_both_attributes(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_THEME ]  = 'dark';
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/ha/calculator/paye?embed=1&amp;theme=dark"', $html );
+	}
+
+	public function test_an_explicit_locale_attribute_overrides_the_site_default_both_directions(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'locale' => 'en' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_an_explicit_theme_attribute_overrides_the_site_default(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_THEME ] = 'dark';
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'theme' => 'light' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1&amp;theme=light"', $html );
+	}
+
+	public function test_site_default_locale_unsupported_by_a_calculator_falls_back_to_english_with_no_notice(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts']                         = true;
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		// `lagos-land-use-charge` has no `locales` key in this test's cached
+		// catalog -- falls back to `['en']`, which doesn't include `ha`.
+		$html = TaxLane_Shortcode::render( array( 'type' => 'lagos-land-use-charge' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/lagos-land-use-charge?embed=1"', $html );
+		self::assertStringNotContainsString( 'TaxLane:', $html );
+	}
+
+	public function test_a_fresh_install_with_no_saved_defaults_renders_byte_identical_to_today(): void {
+		$with_defaults    = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+		$without_defaults = '<iframe class="taxlane-calculator-embed" src="https://taxlane.ng/calculator/paye?embed=1" width="100%" height="700" style="border:1px solid #e5e7eb;border-radius:12px;" title="Nigeria PAYE Calculator 2026 — TaxLane" loading="lazy"></iframe>';
+
+		self::assertSame( $without_defaults, $with_defaults );
+	}
+
 	public function test_a_calculator_with_no_locales_field_in_the_cached_catalog_falls_back_to_english_for_a_non_en_locale(): void {
 		// Simulates a catalog fetched before tax-lane#2836 shipped -- no
 		// `locales` key at all, not an empty one.

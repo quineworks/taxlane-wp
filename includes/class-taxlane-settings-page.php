@@ -13,11 +13,20 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class TaxLane_Settings_Page {
 
-	const PAGE_SLUG        = 'taxlane-calculators';
-	const REFRESH_ACTION   = 'taxlane_calculators_refresh';
-	const NOTICE_TRANSIENT = 'taxlane_calculators_refresh_notice';
-	const SCRIPT_HANDLE    = 'taxlane-calculators-settings-page';
-	const STYLE_HANDLE     = 'taxlane-calculators-settings-page';
+	const PAGE_SLUG            = 'taxlane-calculators';
+	const REFRESH_ACTION       = 'taxlane_calculators_refresh';
+	const SAVE_DEFAULTS_ACTION = 'taxlane_calculators_save_defaults';
+	const NOTICE_TRANSIENT     = 'taxlane_calculators_refresh_notice';
+	const SCRIPT_HANDLE        = 'taxlane-calculators-settings-page';
+	const STYLE_HANDLE         = 'taxlane-calculators-settings-page';
+
+	// Site-wide fallbacks consulted by TaxLane_Shortcode::render() only
+	// when a given instance's own `theme`/`locale` attribute is empty
+	// (taxlane-wp#69, spec
+	// docs/product/wordpress-plugin-sitewide-defaults.md) -- an explicit
+	// attribute on any instance always overrides these, unchanged.
+	const OPTION_DEFAULT_THEME  = 'taxlane_calculators_default_theme';
+	const OPTION_DEFAULT_LOCALE = 'taxlane_calculators_default_locale';
 
 	/** @var string Set by add_menu() to whatever add_options_page() returns, so enqueue_assets() can gate on it. */
 	private static $hook_suffix = '';
@@ -38,6 +47,7 @@ class TaxLane_Settings_Page {
 	public static function init() {
 		add_action( 'admin_menu', array( __CLASS__, 'add_menu' ) );
 		add_action( 'admin_post_' . self::REFRESH_ACTION, array( __CLASS__, 'handle_refresh' ) );
+		add_action( 'admin_post_' . self::SAVE_DEFAULTS_ACTION, array( __CLASS__, 'handle_save_defaults' ) );
 		add_action( 'admin_notices', array( __CLASS__, 'maybe_render_notice' ) );
 		add_action( 'admin_enqueue_scripts', array( __CLASS__, 'enqueue_assets' ) );
 	}
@@ -142,6 +152,91 @@ class TaxLane_Settings_Page {
 	}
 
 	/**
+	 * Handles the "Save defaults" form's admin-post submit. Mirrors
+	 * handle_refresh()'s cap/nonce checks; the actual sanitization is
+	 * pulled out into sanitize_default_theme()/sanitize_default_locale()
+	 * for the same reason notice_for_refresh_result() is pulled out of
+	 * handle_refresh() -- this method ends in wp_die()/exit, which a test
+	 * can't safely call through.
+	 */
+	public static function handle_save_defaults() {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'You do not have permission to do this.', 'taxlane-calculators' ) );
+		}
+
+		check_admin_referer( self::SAVE_DEFAULTS_ACTION );
+
+		update_option(
+			self::OPTION_DEFAULT_THEME,
+			self::sanitize_default_theme( isset( $_POST['taxlane_default_theme'] ) ? $_POST['taxlane_default_theme'] : '' )
+		);
+		update_option(
+			self::OPTION_DEFAULT_LOCALE,
+			self::sanitize_default_locale( isset( $_POST['taxlane_default_locale'] ) ? $_POST['taxlane_default_locale'] : '' )
+		);
+
+		set_transient(
+			self::NOTICE_TRANSIENT,
+			array(
+				'type'    => 'success',
+				'message' => __( 'Defaults saved.', 'taxlane-calculators' ),
+			),
+			60
+		);
+
+		wp_safe_redirect( add_query_arg( array( 'page' => self::PAGE_SLUG ), admin_url( 'options-general.php' ) ) );
+		exit;
+	}
+
+	/**
+	 * Whitelist-checks a candidate default theme value -- the exact same
+	 * `sanitize_key()` + `array( 'light', 'dark' )` check
+	 * TaxLane_Shortcode::render() already applies to the `theme`
+	 * attribute. A tampered/invalid POST value, or a stale option value
+	 * from some future rollback, degrades to `''` ("Follow visitor's
+	 * device") rather than reaching `update_option()` or the shortcode's
+	 * output unsanitized.
+	 *
+	 * @param mixed $raw
+	 * @return string '', 'light', or 'dark'.
+	 */
+	public static function sanitize_default_theme( $raw ) {
+		$theme = sanitize_key( wp_unslash( (string) $raw ) );
+		return in_array( $theme, array( 'light', 'dark' ), true ) ? $theme : '';
+	}
+
+	/**
+	 * Same whitelist pattern as sanitize_default_theme(), against the
+	 * same LOCALE_LABELS set the per-row language dropdown already uses.
+	 * Degrades to 'en', never to a fatal error or an unsanitized string.
+	 *
+	 * @param mixed $raw
+	 * @return string One of LOCALE_LABELS' keys.
+	 */
+	public static function sanitize_default_locale( $raw ) {
+		$locale = sanitize_key( wp_unslash( (string) $raw ) );
+		return array_key_exists( $locale, self::LOCALE_LABELS ) ? $locale : 'en';
+	}
+
+	/**
+	 * @return string '', 'light', or 'dark' -- consulted by
+	 *     TaxLane_Shortcode::render() only when an instance's own `theme`
+	 *     attribute is empty.
+	 */
+	public static function default_theme() {
+		return self::sanitize_default_theme( get_option( self::OPTION_DEFAULT_THEME, '' ) );
+	}
+
+	/**
+	 * @return string One of LOCALE_LABELS' keys -- consulted by
+	 *     TaxLane_Shortcode::resolve_locale_path() only when an instance's
+	 *     own `locale` attribute is empty.
+	 */
+	public static function default_locale() {
+		return self::sanitize_default_locale( get_option( self::OPTION_DEFAULT_LOCALE, 'en' ) );
+	}
+
+	/**
 	 * The exact `[taxlane_calculator]` shortcode for one calculator at one
 	 * locale -- `en` (the default) omits the `locale` attribute entirely,
 	 * identical to how a hand-typed shortcode looks today, rather than
@@ -189,7 +284,9 @@ class TaxLane_Settings_Page {
 			return;
 		}
 
-		$catalog = TaxLane_Catalog::get_cached();
+		$catalog        = TaxLane_Catalog::get_cached();
+		$default_theme  = self::default_theme();
+		$default_locale = self::default_locale();
 		?>
 		<div class="wrap">
 			<div class="taxlane-settings-page__brand-bar">
@@ -212,6 +309,44 @@ class TaxLane_Settings_Page {
 				<input type="hidden" name="action" value="<?php echo esc_attr( self::REFRESH_ACTION ); ?>" />
 				<?php wp_nonce_field( self::REFRESH_ACTION ); ?>
 				<?php submit_button( __( 'Refresh calculator list', 'taxlane-calculators' ), 'secondary', 'submit', false ); ?>
+			</form>
+
+			<h2><?php esc_html_e( 'Defaults', 'taxlane-calculators' ); ?></h2>
+			<p class="description">
+				<?php esc_html_e( 'Applied to any shortcode or block instance on this site that leaves its own Theme or Language blank. An explicit attribute on an instance always overrides these.', 'taxlane-calculators' ); ?>
+			</p>
+			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+				<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_DEFAULTS_ACTION ); ?>" />
+				<?php wp_nonce_field( self::SAVE_DEFAULTS_ACTION ); ?>
+				<table class="form-table taxlane-settings-page__defaults-table" role="presentation">
+					<tbody>
+						<tr>
+							<th scope="row">
+								<label for="taxlane-default-theme"><?php esc_html_e( 'Default theme', 'taxlane-calculators' ); ?></label>
+							</th>
+							<td>
+								<select id="taxlane-default-theme" name="taxlane_default_theme">
+									<option value=""<?php selected( '', $default_theme ); ?>><?php esc_html_e( "Follow visitor's device", 'taxlane-calculators' ); ?></option>
+									<option value="light"<?php selected( 'light', $default_theme ); ?>><?php esc_html_e( 'Light', 'taxlane-calculators' ); ?></option>
+									<option value="dark"<?php selected( 'dark', $default_theme ); ?>><?php esc_html_e( 'Dark', 'taxlane-calculators' ); ?></option>
+								</select>
+							</td>
+						</tr>
+						<tr>
+							<th scope="row">
+								<label for="taxlane-default-locale"><?php esc_html_e( 'Default language', 'taxlane-calculators' ); ?></label>
+							</th>
+							<td>
+								<select id="taxlane-default-locale" name="taxlane_default_locale">
+									<?php foreach ( self::LOCALE_LABELS as $code => $label ) : ?>
+										<option value="<?php echo esc_attr( $code ); ?>"<?php selected( $code, $default_locale ); ?>><?php echo esc_html( $label ); ?></option>
+									<?php endforeach; ?>
+								</select>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+				<?php submit_button( __( 'Save defaults', 'taxlane-calculators' ) ); ?>
 			</form>
 
 			<?php if ( empty( $catalog['calculators'] ) ) : ?>

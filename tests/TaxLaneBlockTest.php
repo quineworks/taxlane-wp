@@ -62,6 +62,24 @@ final class TaxLaneBlockTest extends TestCase {
 		self::assertStringNotContainsString( 'theme=', $html );
 	}
 
+	/**
+	 * taxlane-wp#69 -- spec docs/product/wordpress-plugin-sitewide-defaults.md.
+	 * The block's render_callback() delegates straight to
+	 * TaxLane_Shortcode::render(), so the site-wide default theme/locale it
+	 * consults applies identically to both surfaces with no block-specific
+	 * code -- this is the one test confirming that stays true.
+	 */
+	public function test_render_respects_the_site_wide_default_theme_and_locale_same_as_the_shortcode(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_THEME ]  = 'dark';
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		$block_html     = TaxLane_Block::render( array( 'type' => 'paye' ) );
+		$shortcode_html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertSame( $shortcode_html, $block_html );
+		self::assertStringContainsString( 'src="https://taxlane.ng/ha/calculator/paye?embed=1&amp;theme=dark"', $block_html );
+	}
+
 	public function test_unsupported_locale_falls_back_to_english_with_the_same_admin_notice_as_the_shortcode(): void {
 		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts'] = true;
 

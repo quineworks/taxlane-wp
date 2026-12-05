@@ -115,7 +115,10 @@
 			}
 
 			var calculator = findCalculator( attributes.type ) || catalog[ 0 ];
-			var localeOptions = [ { label: LOCALE_LABELS.en, value: '' } ].concat(
+			// "Site default" (taxlane-wp#69) rather than "English" -- the
+			// blank value now defers to the site's Settings → TaxLane
+			// Calculators default locale, not unconditionally English.
+			var localeOptions = [ { label: __( 'Site default', 'taxlane-calculators' ), value: '' } ].concat(
 				localeOptionsFor( calculator ).filter( function ( option ) {
 					return '' !== option.value;
 				} )
@@ -157,7 +160,7 @@
 							label: __( 'Theme', 'taxlane-calculators' ),
 							value: attributes.theme,
 							options: [
-								{ label: __( 'Auto', 'taxlane-calculators' ), value: '' },
+								{ label: __( 'Site default', 'taxlane-calculators' ), value: '' },
 								{ label: __( 'Light', 'taxlane-calculators' ), value: 'light' },
 								{ label: __( 'Dark', 'taxlane-calculators' ), value: 'dark' },
 							],

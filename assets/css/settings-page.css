@@ -42,6 +42,10 @@
 	margin-top: 16px;
 }
 
+.taxlane-settings-page__defaults-table {
+	max-width: 500px;
+}
+
 .taxlane-settings-page__table {
 	margin-top: 16px;
 	max-width: 800px;

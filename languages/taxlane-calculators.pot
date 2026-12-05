@@ -31,7 +31,7 @@ msgstr ""
 
 #. Author of the plugin
 #: taxlane-calculators.php:9
-#: includes/class-taxlane-settings-page.php:203
+#: includes/class-taxlane-settings-page.php:300
 msgid "TaxLane"
 msgstr ""
 
@@ -50,76 +50,115 @@ msgstr ""
 msgid "TaxLane catalog endpoint returned an unexpected response shape."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:50
-#: includes/class-taxlane-settings-page.php:51
-#: includes/class-taxlane-settings-page.php:208
+#: includes/class-taxlane-settings-page.php:60
+#: includes/class-taxlane-settings-page.php:61
+#: includes/class-taxlane-settings-page.php:305
 msgid "TaxLane Calculators"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:90
-#: includes/class-taxlane-settings-page.php:258
+#: includes/class-taxlane-settings-page.php:100
+#: includes/class-taxlane-settings-page.php:393
 msgid "Copy shortcode"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:91
+#: includes/class-taxlane-settings-page.php:101
 msgid "Copied!"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:111
+#: includes/class-taxlane-settings-page.php:121
+#: includes/class-taxlane-settings-page.php:164
 msgid "You do not have permission to do this."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:136
+#: includes/class-taxlane-settings-page.php:146
 msgid "Couldn't refresh — showing last cached list."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:140
+#: includes/class-taxlane-settings-page.php:150
 msgid "Calculator list refreshed."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:205
+#: includes/class-taxlane-settings-page.php:182
+msgid "Defaults saved."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:302
 msgid "Settings"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:209
+#: includes/class-taxlane-settings-page.php:306
 msgid "Copy a shortcode below onto any page or post to embed that calculator."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:214
+#: includes/class-taxlane-settings-page.php:311
 msgid "Refresh calculator list"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:219
+#: includes/class-taxlane-settings-page.php:314
+msgid "Defaults"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:316
+msgid "Applied to any shortcode or block instance on this site that leaves its own Theme or Language blank. An explicit attribute on an instance always overrides these."
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:325
+msgid "Default theme"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:329
+msgid "Follow visitor's device"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:330
+#: assets/js/block-editor.js:164
+msgid "Light"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:331
+#: assets/js/block-editor.js:165
+msgid "Dark"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:337
+msgid "Default language"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:349
+msgid "Save defaults"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:354
 msgid "No calculators loaded yet — click \"Refresh calculator list\" above."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:225
+#: includes/class-taxlane-settings-page.php:360
 msgid "Calculator"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:226
-#: assets/js/block-editor.js:169
+#: includes/class-taxlane-settings-page.php:361
+#: assets/js/block-editor.js:172
 msgid "Language"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:227
+#: includes/class-taxlane-settings-page.php:362
 msgid "Shortcode"
 msgstr ""
 
 #. translators: %s: ISO date the catalog was last updated on taxlane.ng.
-#: includes/class-taxlane-settings-page.php:279
+#: includes/class-taxlane-settings-page.php:414
 #, php-format
 msgid "Catalog last updated: %s"
 msgstr ""
 
 #. translators: %s: the invalid calculator type the author typed into the shortcode.
-#: includes/class-taxlane-shortcode.php:130
+#: includes/class-taxlane-shortcode.php:157
 #, php-format
 msgid "TaxLane: unknown calculator type \"%s\" — check taxlane.ng/embeddable-calculators.json for valid ids. (Only visible to logged-in editors.)"
 msgstr ""
 
 #. translators: %s: the unsupported locale code the author typed into the shortcode.
-#: includes/class-taxlane-shortcode.php:145
+#: includes/class-taxlane-shortcode.php:172
 #, php-format
 msgid "TaxLane: this calculator isn't available in locale \"%s\" yet — showing English. (Only visible to logged-in editors.)"
 msgstr ""
@@ -132,39 +171,32 @@ msgstr ""
 msgid "Couldn’t load the calculator list. Refresh it from Settings → TaxLane Calculators, then reload this editor."
 msgstr ""
 
-#: assets/js/block-editor.js:147
+#: assets/js/block-editor.js:121
+#: assets/js/block-editor.js:163
+msgid "Site default"
+msgstr ""
+
+#: assets/js/block-editor.js:150
 msgid "Calculator settings"
 msgstr ""
 
-#: assets/js/block-editor.js:149
+#: assets/js/block-editor.js:152
 msgid "Calculator type"
 msgstr ""
 
-#: assets/js/block-editor.js:157
+#: assets/js/block-editor.js:160
 msgid "Theme"
 msgstr ""
 
-#: assets/js/block-editor.js:160
-msgid "Auto"
-msgstr ""
-
-#: assets/js/block-editor.js:161
-msgid "Light"
-msgstr ""
-
-#: assets/js/block-editor.js:162
-msgid "Dark"
-msgstr ""
-
-#: assets/js/block-editor.js:178
+#: assets/js/block-editor.js:181
 msgid "Height (px)"
 msgstr ""
 
-#: assets/js/block-editor.js:216
+#: assets/js/block-editor.js:219
 msgid "This card is a placeholder — the live calculator renders once the page is published."
 msgstr ""
 
-#: assets/js/block-editor.js:226
+#: assets/js/block-editor.js:229
 msgid "Preview on taxlane.ng ↗"
 msgstr ""
 

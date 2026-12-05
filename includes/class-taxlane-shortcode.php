@@ -60,6 +60,15 @@ class TaxLane_Shortcode {
 
 		$src   = self::SITE_URL . $path . '?embed=1';
 		$theme = sanitize_key( $atts['theme'] );
+		if ( '' === $theme ) {
+			// No explicit `theme` attribute -- fall back to the site-wide
+			// default (taxlane-wp#69, spec
+			// docs/product/wordpress-plugin-sitewide-defaults.md), already
+			// whitelisted by TaxLane_Settings_Page::default_theme(). An
+			// explicit attribute, even an invalid one, always wins and
+			// never consults the site default.
+			$theme = TaxLane_Settings_Page::default_theme();
+		}
 		if ( in_array( $theme, array( 'light', 'dark' ), true ) ) {
 			$src .= '&theme=' . $theme;
 		}
@@ -93,22 +102,31 @@ class TaxLane_Shortcode {
 	 * @return array{0: string, 1: string} [the path to embed, an admin-only notice or ''].
 	 */
 	private static function resolve_locale_path( $calculator, $raw_locale ) {
-		$path = $calculator['path'];
-
-		if ( '' === $raw_locale ) {
-			return array( $path, '' );
-		}
-
-		$locale             = sanitize_key( $raw_locale );
+		$path               = $calculator['path'];
 		$supported_locales  = isset( $calculator['locales'] ) && is_array( $calculator['locales'] )
 			? $calculator['locales']
 			: array( 'en' );
 
-		if ( in_array( $locale, $supported_locales, true ) ) {
-			if ( 'en' !== $locale ) {
-				$path = '/' . $locale . $path;
+		if ( '' === $raw_locale ) {
+			// No explicit `locale` attribute -- fall back to the site-wide
+			// default (taxlane-wp#69, spec
+			// docs/product/wordpress-plugin-sitewide-defaults.md). If this
+			// particular calculator doesn't support that default locale,
+			// fall back to English silently -- a site-wide default not
+			// matching one calculator is an expected outcome, not an
+			// authoring mistake, unlike an explicit unsupported `locale=`
+			// attribute below, which still shows the admin notice.
+			$default_locale = TaxLane_Settings_Page::default_locale();
+			if ( in_array( $default_locale, $supported_locales, true ) ) {
+				$path = self::localized_path( $path, $default_locale );
 			}
 			return array( $path, '' );
+		}
+
+		$locale = sanitize_key( $raw_locale );
+
+		if ( in_array( $locale, $supported_locales, true ) ) {
+			return array( self::localized_path( $path, $locale ), '' );
 		}
 
 		// Unsupported/invalid locale -- same honesty pattern as an invalid
@@ -116,6 +134,15 @@ class TaxLane_Shortcode {
 		// still gets a working English embed; only an editor also sees why.
 		$notice = current_user_can( 'edit_posts' ) ? self::admin_notice_unsupported_locale( $raw_locale ) : '';
 		return array( $path, $notice );
+	}
+
+	/**
+	 * @param string $path The calculator's plain English path.
+	 * @param string $locale An already-whitelisted locale code.
+	 * @return string
+	 */
+	private static function localized_path( $path, $locale ) {
+		return 'en' === $locale ? $path : '/' . $locale . $path;
 	}
 
 	/**

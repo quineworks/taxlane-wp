@@ -26,6 +26,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 * The embedded calculator auto-resizes to fit its content after loading — no fixed iframe height guessing.
 * Optional `theme="light"` or `theme="dark"`; omitted, the calculator follows the visitor's own OS/browser preference.
 * Optional `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to embed a calculator in that language instead of English — every calculator in the catalog supports all four.
+* Site-wide default theme and language, set once on the Settings → TaxLane Calculators page — every shortcode or block instance that doesn't specify its own `theme`/`locale` follows that default instead of English/the visitor's device, with no change needed to any already-published shortcode or block.
 * Works everywhere: the native block editor block, the classic editor, the block editor's generic Shortcode block, and any page builder that renders shortcodes (Elementor, Divi, and others).
 * Zero configuration, zero paid dependencies, zero ongoing cost — the plugin just renders an iframe pointed at TaxLane's own calculators.
 
@@ -71,6 +72,7 @@ Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo
 = 1.0.0 =
 * Initial release: `[taxlane_calculator]` shortcode, Settings page, and auto-resize support.
 * Native **TaxLane Calculator** block for the block editor, alongside the shortcode (same calculator type, theme, language, and height controls; one shared rendering path, so both surfaces always stay in sync).
+* Site-wide default theme/language on the Settings page, consulted only when a shortcode or block instance leaves its own `theme`/`locale` blank — an explicit attribute on any instance still overrides it.
 
 == Upgrade Notice ==
 

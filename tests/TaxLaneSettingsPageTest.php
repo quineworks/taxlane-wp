@@ -65,6 +65,59 @@ final class TaxLaneSettingsPageTest extends TestCase {
 		TaxLane_Settings_Page::handle_refresh();
 	}
 
+	public function test_sanitize_default_theme_whitelists_light_and_dark(): void {
+		self::assertSame( 'light', TaxLane_Settings_Page::sanitize_default_theme( 'light' ) );
+		self::assertSame( 'dark', TaxLane_Settings_Page::sanitize_default_theme( 'dark' ) );
+	}
+
+	public function test_sanitize_default_theme_degrades_a_tampered_value_to_follow_device(): void {
+		self::assertSame( '', TaxLane_Settings_Page::sanitize_default_theme( 'not-a-real-theme' ) );
+		self::assertSame( '', TaxLane_Settings_Page::sanitize_default_theme( '' ) );
+	}
+
+	public function test_sanitize_default_locale_whitelists_a_supported_locale_code(): void {
+		self::assertSame( 'ha', TaxLane_Settings_Page::sanitize_default_locale( 'ha' ) );
+	}
+
+	public function test_sanitize_default_locale_degrades_a_tampered_value_to_english(): void {
+		self::assertSame( 'en', TaxLane_Settings_Page::sanitize_default_locale( 'fr' ) );
+		self::assertSame( 'en', TaxLane_Settings_Page::sanitize_default_locale( '' ) );
+	}
+
+	public function test_default_theme_is_follow_device_on_a_fresh_install(): void {
+		self::assertSame( '', TaxLane_Settings_Page::default_theme() );
+	}
+
+	public function test_default_locale_is_english_on_a_fresh_install(): void {
+		self::assertSame( 'en', TaxLane_Settings_Page::default_locale() );
+	}
+
+	public function test_default_theme_reads_back_a_saved_option(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_THEME ] = 'dark';
+
+		self::assertSame( 'dark', TaxLane_Settings_Page::default_theme() );
+	}
+
+	public function test_default_locale_reads_back_a_saved_option(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		self::assertSame( 'ha', TaxLane_Settings_Page::default_locale() );
+	}
+
+	public function test_default_theme_degrades_a_stale_invalid_option_value_instead_of_erroring(): void {
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_THEME ] = 'blue';
+
+		self::assertSame( '', TaxLane_Settings_Page::default_theme() );
+	}
+
+	public function test_handle_save_defaults_without_manage_options_cap_dies(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = false;
+
+		$this->expectException( WP_Die_Exception::class );
+
+		TaxLane_Settings_Page::handle_save_defaults();
+	}
+
 	public function test_render_page_shows_empty_state_when_catalog_never_fetched(): void {
 		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = true;
 
@@ -135,8 +188,35 @@ final class TaxLaneSettingsPageTest extends TestCase {
 		TaxLane_Settings_Page::render_page();
 		$html = ob_get_clean();
 
-		self::assertSame( 1, substr_count( $html, '<option' ) );
-		self::assertStringContainsString( 'English', $html );
+		// Scoped to the catalog table -- the page's own Defaults section
+		// (taxlane-wp#69) has several unrelated <option> tags of its own.
+		$table_html = substr( $html, strpos( $html, 'taxlane-settings-page__table' ) );
+		self::assertSame( 1, substr_count( $table_html, '<option' ) );
+		self::assertStringContainsString( 'English', $table_html );
+	}
+
+	public function test_render_page_shows_defaults_form_with_no_saved_defaults(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = true;
+
+		ob_start();
+		TaxLane_Settings_Page::render_page();
+		$html = ob_get_clean();
+
+		self::assertStringContainsString( 'taxlane_calculators_save_defaults', $html );
+		self::assertStringContainsString( '<option value="" selected="selected">', $html );
+	}
+
+	public function test_render_page_preselects_the_saved_default_theme_and_locale(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options']                     = true;
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_THEME ]  = 'dark';
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		ob_start();
+		TaxLane_Settings_Page::render_page();
+		$html = ob_get_clean();
+
+		self::assertStringContainsString( '<option value="dark" selected="selected">', $html );
+		self::assertStringContainsString( '<option value="ha" selected="selected">', $html );
 	}
 
 	public function test_shortcode_for_omits_locale_attribute_for_english(): void {

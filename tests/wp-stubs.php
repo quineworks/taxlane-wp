@@ -237,6 +237,18 @@ function submit_button( $text = 'Save Changes', $type = 'primary', $name = 'subm
 	echo '<button type="submit" name="' . esc_attr( $name ) . '">' . esc_html( $text ) . '</button>';
 }
 
+function wp_unslash( $value ) {
+	return is_array( $value ) ? array_map( 'wp_unslash', $value ) : stripslashes( (string) $value );
+}
+
+function selected( $selected, $current = true, $echo = true ) {
+	$result = ( (string) $selected === (string) $current ) ? ' selected="selected"' : '';
+	if ( $echo ) {
+		echo $result;
+	}
+	return $result;
+}
+
 function wp_parse_args( $args, $defaults = array() ) {
 	if ( is_object( $args ) ) {
 		$args = get_object_vars( $args );
