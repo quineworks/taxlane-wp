@@ -64,6 +64,7 @@ Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo
 
 1. The Settings → TaxLane Calculators page, listing each calculator with its ready-to-copy shortcode.
 2. A `[taxlane_calculator type="paye"]` shortcode rendered on a live page.
+3. The native TaxLane Calculator block in the block editor, with its calculator type, theme, language, and height controls.
 
 == Changelog ==
 
