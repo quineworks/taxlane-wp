@@ -244,4 +244,51 @@ final class TaxLaneElementorWidgetTest extends TestCase {
 		self::assertCount( 1, $widgets_manager->registered );
 		self::assertInstanceOf( TaxLane_Elementor_Widget::class, $widgets_manager->registered[0] );
 	}
+
+	/**
+	 * taxlane-wp#87 -- get_icon() returns a custom class, not a stock
+	 * eicon, so the panel entry can show the Gutenberg block inserter's
+	 * own "colored tile" instead of a generic dashicon/stock Elementor
+	 * icon.
+	 */
+	public function test_get_icon_returns_a_custom_class_not_a_stock_eicon(): void {
+		$this->load_widget_class();
+
+		self::assertSame( 'taxlane-elementor-icon', ( new TaxLane_Elementor_Widget() )->get_icon() );
+	}
+
+	public function test_register_also_hooks_the_icon_style_enqueue(): void {
+		$this->load_widget_class();
+
+		TaxLane_Elementor_Widget::register();
+
+		self::assertArrayHasKey( 'elementor/editor/before_enqueue_styles', $GLOBALS['taxlane_wp_test']['actions'] );
+		self::assertSame(
+			array( 'TaxLane_Elementor_Widget', 'enqueue_icon_style' ),
+			$GLOBALS['taxlane_wp_test']['actions']['elementor/editor/before_enqueue_styles'][0]
+		);
+	}
+
+	/**
+	 * The registered inline CSS must target `get_icon()`'s own class and
+	 * paint the exact same tile color/bar colors as assets/js/
+	 * block-editor.js's `inserterIcon`, so the two surfaces' icons match.
+	 */
+	public function test_enqueue_icon_style_registers_inline_css_matching_the_block_inserter_tile(): void {
+		$this->load_widget_class();
+
+		TaxLane_Elementor_Widget::enqueue_icon_style();
+
+		self::assertArrayHasKey( 'taxlane-elementor-widget-icon', $GLOBALS['taxlane_wp_test']['registered_styles'] );
+		self::assertArrayHasKey( 'taxlane-elementor-widget-icon', $GLOBALS['taxlane_wp_test']['enqueued_styles'] );
+
+		$css = $GLOBALS['taxlane_wp_test']['inline_styles']['taxlane-elementor-widget-icon'][0];
+		self::assertStringContainsString( '.taxlane-elementor-icon', $css );
+
+		preg_match( '/data:image\/svg\+xml;base64,([a-zA-Z0-9+\/=]+)/', $css, $matches );
+		$svg = base64_decode( $matches[1] );
+		self::assertStringContainsString( 'fill="#0B8457"', $svg );
+		self::assertSame( 3, substr_count( $svg, 'fill="#ffffff"' ) );
+		self::assertSame( 2, substr_count( $svg, 'fill-opacity="0.72"' ) );
+	}
 }

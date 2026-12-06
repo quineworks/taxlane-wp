@@ -28,7 +28,8 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 * Optional `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to embed a calculator in that language instead of English — every calculator in the catalog supports all four.
 * Site-wide default theme and language, set once on the Settings → TaxLane Calculators page — every shortcode or block instance that doesn't specify its own `theme`/`locale` follows that default instead of English/the visitor's device, with no change needed to any already-published shortcode or block.
 * On a site running Polylang or WPML, an embed with no explicit `locale` attribute automatically follows the current page's own language — a Hausa, Yorùbá, Igbo, or Pidgin translation gets a matching calculator with no shortcode changes needed. An explicit `locale` attribute still takes priority over this, ahead of the site-wide default.
-* Works everywhere: the native block editor block, the classic editor, the block editor's generic Shortcode block, and any page builder that renders shortcodes (Elementor, Divi, and others).
+* A native **TaxLane Calculator** widget for Elementor, with the same Calculator type, Theme, Language, and Height controls as the block editor's own block — search for "TaxLane", "Tax Calculator", or "calculator" in Elementor's widget panel.
+* Also works with Divi, Beaver Builder, and any other builder that renders shortcodes, via the `[taxlane_calculator]` shortcode, plus the classic editor and the block editor's generic Shortcode block.
 * Zero configuration, zero paid dependencies, zero ongoing cost — the plugin just renders an iframe pointed at TaxLane's own calculators.
 
 A non-removable "Calculator by TaxLane" attribution link is included with every embedded calculator.
@@ -65,6 +66,10 @@ Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo
 = Does this plugin work with Polylang or WPML? =
 
 Yes. If a shortcode or block instance leaves its `locale` attribute blank, and the page it's on is tagged with a Polylang or WPML language that matches one of TaxLane's supported locales (`pcm`, `ha`, `yo`, or `ig`), the embedded calculator follows that page's language automatically. An explicit `locale` attribute on an instance always overrides this.
+
+= Does this plugin have a native Elementor widget? =
+
+Yes. Search Elementor's widget panel for "TaxLane Calculator" (or "Tax Calculator"/"calculator") and drag it onto the page; it has the same Calculator type, Theme, Language, and Height controls as the block editor's own TaxLane Calculator block, and renders identically to the `[taxlane_calculator]` shortcode. Elementor isn't required to use this plugin — Divi, Beaver Builder, and other page builders still work via the shortcode.
 
 == External Services ==
 

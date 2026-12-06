@@ -32,16 +32,24 @@ if ( class_exists( '\Elementor\Widget_Base' ) ) :
 	class TaxLane_Elementor_Widget extends \Elementor\Widget_Base {
 
 		/**
-		 * Stock Elementor icon glyph -- Elementor's own numeric-display
-		 * ("Counter") widget icon, the closest stock match to a
-		 * calculator. A custom icon matching the Gutenberg block
-		 * inserter's "colored tile" (taxlane-wp#61/#62 Candidate B) is cut
-		 * to taxlane-wp#86, not this sub-issue's scope.
+		 * Custom (non eicon/Font-Awesome) CSS class for this widget's
+		 * panel entry -- Elementor's `get_icon()` only accepts a CSS class
+		 * string, not inline markup or an image URL (Elementor's own
+		 * widget-information docs), so matching the Gutenberg block
+		 * inserter's "colored tile" icon (taxlane-wp#61/#62 Candidate B,
+		 * assets/js/block-editor.js's `inserterIcon`) pixel-for-pixel
+		 * takes a unique class here plus the matching CSS
+		 * enqueue_icon_style() below registers for it, same two-part
+		 * registration Elementor's own panel template
+		 * (`tmpl-elementor-element-library-element`, rendered as
+		 * `<div class="icon"><i class="{{ icon }}"></i></div>`) expects
+		 * from any widget.
 		 */
-		const ICON = 'eicon-counter';
+		const ICON = 'taxlane-elementor-icon';
 
 		public static function register() {
 			add_action( 'elementor/widgets/register', array( __CLASS__, 'register_widget' ) );
+			add_action( 'elementor/editor/before_enqueue_styles', array( __CLASS__, 'enqueue_icon_style' ) );
 		}
 
 		/**
@@ -49,6 +57,41 @@ if ( class_exists( '\Elementor\Widget_Base' ) ) :
 		 */
 		public static function register_widget( $widgets_manager ) {
 			$widgets_manager->register( new self() );
+		}
+
+		/**
+		 * Registers the CSS that gives `self::ICON`'s `<i>` its visual
+		 * icon -- it has no font glyph of its own, so without this the
+		 * panel entry would just be an empty box. A dedicated handle
+		 * (registered with no `$src`) rather than `wp_add_inline_style()`
+		 * on one of Elementor's own handles, so this doesn't depend on
+		 * Elementor's internal handle names staying the same across
+		 * versions.
+		 */
+		public static function enqueue_icon_style() {
+			wp_register_style( 'taxlane-elementor-widget-icon', false, array(), TAXLANE_CALCULATORS_VERSION );
+			wp_enqueue_style( 'taxlane-elementor-widget-icon' );
+			wp_add_inline_style( 'taxlane-elementor-widget-icon', self::icon_css() );
+		}
+
+		/**
+		 * The exact tile assets/js/block-editor.js's `inserterIcon` draws
+		 * (a rounded `#0B8457` rect with three white bars) as a base64 SVG
+		 * data URI, since `self::ICON` carries no font glyph for
+		 * Elementor's panel CSS to size -- explicit width/height plus
+		 * `background-image` here is what makes it render at all.
+		 *
+		 * @return string
+		 */
+		private static function icon_css() {
+			$svg = '<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24">'
+				. '<rect width="24" height="24" rx="5" fill="#0B8457"/>'
+				. '<rect x="5.5" y="14.5" width="3" height="5.5" rx="1" fill="#ffffff" fill-opacity="0.72"/>'
+				. '<rect x="10.2" y="11.8" width="3" height="8.2" rx="1" fill="#ffffff" fill-opacity="0.72"/>'
+				. '<rect x="14.9" y="8.5" width="3" height="11.5" rx="1" fill="#ffffff"/>'
+				. '</svg>';
+
+			return '.' . self::ICON . ' { display: inline-block; width: 24px; height: 24px; background-image: url("data:image/svg+xml;base64,' . base64_encode( $svg ) . '"); background-size: contain; background-repeat: no-repeat; }';
 		}
 
 		public function get_name() {

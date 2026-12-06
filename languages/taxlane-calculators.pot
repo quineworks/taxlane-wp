@@ -50,52 +50,52 @@ msgstr ""
 msgid "TaxLane catalog endpoint returned an unexpected response shape."
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:59
+#: includes/class-taxlane-elementor-widget.php:102
 #: assets/js/block-editor.js:108
 msgid "TaxLane Calculator"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:93
+#: includes/class-taxlane-elementor-widget.php:136
 #: assets/js/block-editor.js:150
 msgid "Calculator settings"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:100
+#: includes/class-taxlane-elementor-widget.php:143
 #: assets/js/block-editor.js:152
 msgid "Calculator type"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:110
+#: includes/class-taxlane-elementor-widget.php:153
 #: assets/js/block-editor.js:160
 msgid "Theme"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:113
-#: includes/class-taxlane-elementor-widget.php:213
+#: includes/class-taxlane-elementor-widget.php:156
+#: includes/class-taxlane-elementor-widget.php:256
 #: assets/js/block-editor.js:121
 #: assets/js/block-editor.js:163
 msgid "Site default"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:114
+#: includes/class-taxlane-elementor-widget.php:157
 #: includes/class-taxlane-settings-page.php:338
 #: assets/js/block-editor.js:164
 msgid "Light"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:115
+#: includes/class-taxlane-elementor-widget.php:158
 #: includes/class-taxlane-settings-page.php:339
 #: assets/js/block-editor.js:165
 msgid "Dark"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:124
+#: includes/class-taxlane-elementor-widget.php:167
 #: includes/class-taxlane-settings-page.php:370
 #: assets/js/block-editor.js:172
 msgid "Language"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:146
+#: includes/class-taxlane-elementor-widget.php:189
 #: assets/js/block-editor.js:181
 msgid "Height (px)"
 msgstr ""

@@ -274,6 +274,11 @@ function wp_register_style( $handle, $src = '', $deps = array(), $ver = false ) 
 	return true;
 }
 
+function wp_add_inline_style( $handle, $data ) {
+	$GLOBALS['taxlane_wp_test']['inline_styles'][ $handle ][] = $data;
+	return true;
+}
+
 function wp_localize_script( $handle, $object_name, $l10n ) {
 	$GLOBALS['taxlane_wp_test']['localized_scripts'][ $handle ][ $object_name ] = $l10n;
 	return true;
