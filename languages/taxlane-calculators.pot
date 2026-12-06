@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T00:53:23+00:00\n"
+"POT-Creation-Date: 2026-12-06T15:02:01+00:00\n"
 "Project-Id-Version: TaxLane Nigeria Tax Calculators 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/taxlane-calculators\n"
 "X-Domain: taxlane-calculators\n"
@@ -48,6 +48,56 @@ msgstr ""
 
 #: includes/class-taxlane-catalog.php:108
 msgid "TaxLane catalog endpoint returned an unexpected response shape."
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:59
+#: assets/js/block-editor.js:108
+msgid "TaxLane Calculator"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:93
+#: assets/js/block-editor.js:150
+msgid "Calculator settings"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:100
+#: assets/js/block-editor.js:152
+msgid "Calculator type"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:110
+#: assets/js/block-editor.js:160
+msgid "Theme"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:113
+#: includes/class-taxlane-elementor-widget.php:213
+#: assets/js/block-editor.js:121
+#: assets/js/block-editor.js:163
+msgid "Site default"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:114
+#: includes/class-taxlane-settings-page.php:338
+#: assets/js/block-editor.js:164
+msgid "Light"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:115
+#: includes/class-taxlane-settings-page.php:339
+#: assets/js/block-editor.js:165
+msgid "Dark"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:124
+#: includes/class-taxlane-settings-page.php:370
+#: assets/js/block-editor.js:172
+msgid "Language"
+msgstr ""
+
+#: includes/class-taxlane-elementor-widget.php:146
+#: assets/js/block-editor.js:181
+msgid "Height (px)"
 msgstr ""
 
 #: includes/class-taxlane-settings-page.php:60
@@ -110,16 +160,6 @@ msgstr ""
 msgid "Follow visitor's device"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:338
-#: assets/js/block-editor.js:164
-msgid "Light"
-msgstr ""
-
-#: includes/class-taxlane-settings-page.php:339
-#: assets/js/block-editor.js:165
-msgid "Dark"
-msgstr ""
-
 #: includes/class-taxlane-settings-page.php:345
 msgid "Default language"
 msgstr ""
@@ -134,11 +174,6 @@ msgstr ""
 
 #: includes/class-taxlane-settings-page.php:369
 msgid "Calculator"
-msgstr ""
-
-#: includes/class-taxlane-settings-page.php:370
-#: assets/js/block-editor.js:172
-msgid "Language"
 msgstr ""
 
 #: includes/class-taxlane-settings-page.php:371
@@ -163,33 +198,8 @@ msgstr ""
 msgid "TaxLane: this calculator isn't available in locale \"%s\" yet — showing English. (Only visible to logged-in editors.)"
 msgstr ""
 
-#: assets/js/block-editor.js:108
-msgid "TaxLane Calculator"
-msgstr ""
-
 #: assets/js/block-editor.js:110
 msgid "Couldn’t load the calculator list. Refresh it from Settings → TaxLane Calculators, then reload this editor."
-msgstr ""
-
-#: assets/js/block-editor.js:121
-#: assets/js/block-editor.js:163
-msgid "Site default"
-msgstr ""
-
-#: assets/js/block-editor.js:150
-msgid "Calculator settings"
-msgstr ""
-
-#: assets/js/block-editor.js:152
-msgid "Calculator type"
-msgstr ""
-
-#: assets/js/block-editor.js:160
-msgid "Theme"
-msgstr ""
-
-#: assets/js/block-editor.js:181
-msgid "Height (px)"
 msgstr ""
 
 #: assets/js/block-editor.js:219

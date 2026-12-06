@@ -33,6 +33,9 @@ require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-multilingual.php'
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-shortcode.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-settings-page.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';
+// Not required here alongside the classes above -- see
+// class-taxlane-elementor-widget.php's own docblock for why it's required
+// from inside the `plugins_loaded` callback below instead.
 
 register_activation_hook( __FILE__, 'taxlane_calculators_activate' );
 register_deactivation_hook( __FILE__, 'taxlane_calculators_deactivate' );
@@ -65,5 +68,17 @@ add_action(
 		TaxLane_Shortcode::init();
 		TaxLane_Settings_Page::init();
 		TaxLane_Block::init();
+
+		// Elementor's own classes (e.g. \Elementor\Widget_Base) are only
+		// guaranteed loaded by this point -- WordPress includes every
+		// active plugin's main file in one pass before firing
+		// `plugins_loaded` for any of them, so this check doesn't depend
+		// on which plugin happens to load first. Required here, not
+		// unconditionally alongside this plugin's own classes above, for
+		// the same reason.
+		if ( class_exists( '\Elementor\Widget_Base' ) ) {
+			require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-elementor-widget.php';
+			TaxLane_Elementor_Widget::register();
+		}
 	}
 );
