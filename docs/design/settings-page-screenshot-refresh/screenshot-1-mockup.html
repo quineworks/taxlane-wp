@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<!--
+  Static mockup used to regenerate assets/screenshot-1.png (WordPress.org
+  directory asset) for taxlane-wp#<issue>. The original screenshot-1 (added
+  #3516) predates the brand bar (#3529) and the Defaults card (#3534/#3564),
+  so it no longer matches the real Settings → TaxLane Calculators page.
+
+  WP-admin chrome (top bar, sidebar, button/table/notice base styles) below
+  is a hand-built approximation of core wp-admin's own look, close enough
+  for a directory screenshot's surrounding context -- not a copy of any
+  proprietary asset. The actual plugin markup inside `.wrap` and every class
+  under `taxlane-settings-page__*`/`taxlane-shortcode-*` is copied verbatim
+  from includes/class-taxlane-settings-page.php::render_page(), and
+  assets/css/settings-page.css is included unmodified via its real file path
+  so this mockup can never silently drift from the shipped CSS.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Settings → TaxLane Calculators (screenshot mockup)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f0f1;
+    color: #3c434a;
+    font-size: 14px;
+  }
+
+  /* ---- wp-admin chrome approximation ---- */
+  .wp-adminbar {
+    height: 32px;
+    background: #1d2327;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 0 12px;
+    color: #a7aaad;
+    font-size: 13px;
+  }
+  .wp-adminbar strong { color: #fff; font-weight: 600; }
+  .wp-adminbar .spacer { flex: 1; }
+
+  .wp-layout { display: flex; min-height: 760px; }
+
+  .wp-sidebar {
+    width: 160px;
+    flex: none;
+    background: #1d2327;
+    color: #c3c4c7;
+    padding-top: 8px;
+  }
+  .wp-sidebar .item {
+    display: block;
+    padding: 8px 12px;
+    font-size: 13px;
+    color: #c3c4c7;
+    border-left: 4px solid transparent;
+  }
+  .wp-sidebar .item.current {
+    background: #2271b1;
+    color: #fff;
+  }
+  .wp-sidebar .submenu .item {
+    padding-left: 28px;
+    font-size: 12.5px;
+    background: #101316;
+  }
+  .wp-sidebar .submenu .item.active {
+    color: #fff;
+    font-weight: 600;
+    border-left-color: #72aee6;
+  }
+
+  .wp-content {
+    flex: 1;
+    padding: 20px 24px 60px;
+  }
+
+  .wrap h1 {
+    font-size: 23px;
+    font-weight: 400;
+    margin: 9px 0 10px;
+    color: #1d2327;
+  }
+  .wrap > p { margin: 0 0 14px; color: #3c434a; }
+
+  .button, .button-secondary {
+    display: inline-block;
+    padding: 0 10px;
+    height: 30px;
+    line-height: 28px;
+    font-size: 13px;
+    border: 1px solid #0b8457;
+    border-radius: 3px;
+    background: #f6f7f7;
+    color: #0b8457;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+    color: #fff;
+  }
+
+  table.form-table { width: 100%; border-collapse: collapse; }
+  table.form-table th {
+    text-align: left;
+    font-weight: 600;
+    padding: 12px 10px 12px 0;
+    width: 180px;
+    vertical-align: top;
+    color: #1d2327;
+  }
+  table.form-table td { padding: 8px 0; }
+  select, input[type="text"] {
+    font-size: 13px;
+    padding: 4px 8px;
+    border: 1px solid #8c8f94;
+    border-radius: 3px;
+    background: #fff;
+    color: #2c3338;
+  }
+  .description { color: #646970; font-size: 13px; margin: 4px 0 0; }
+
+  table.widefat {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border: 1px solid #c3c4c7;
+  }
+  table.widefat th {
+    text-align: left;
+    padding: 10px 12px;
+    font-weight: 600;
+    background: #f6f7f7;
+    border-bottom: 1px solid #c3c4c7;
+    font-size: 13px;
+  }
+  table.widefat td {
+    padding: 10px 12px;
+    border-bottom: 1px solid #f0f0f1;
+    vertical-align: middle;
+    font-size: 13px;
+  }
+  table.widefat.striped tbody tr:nth-child(odd) { background: #f6f7f7; }
+
+  /* Real plugin CSS, unmodified. */
+</style>
+<link rel="stylesheet" href="../../../assets/css/settings-page.css">
+</head>
+<body>
+
+<div class="wp-adminbar">
+  <strong>My WordPress Website</strong>
+  <span class="spacer"></span>
+  <span>Howdy, admin</span>
+</div>
+
+<div class="wp-layout">
+  <div class="wp-sidebar">
+    <span class="item">Dashboard</span>
+    <span class="item">Posts</span>
+    <span class="item">Media</span>
+    <span class="item">Pages</span>
+    <span class="item">Comments</span>
+    <span class="item">Appearance</span>
+    <span class="item">Plugins</span>
+    <span class="item">Users</span>
+    <span class="item">Tools</span>
+    <span class="item current">Settings</span>
+    <div class="submenu">
+      <span class="item">General</span>
+      <span class="item">Writing</span>
+      <span class="item">Reading</span>
+      <span class="item">Discussion</span>
+      <span class="item">Media</span>
+      <span class="item">Permalinks</span>
+      <span class="item">Privacy</span>
+      <span class="item active">TaxLane Calculators</span>
+    </div>
+  </div>
+
+  <div class="wp-content">
+    <!-- ===== Everything below is copied verbatim from
+         class-taxlane-settings-page.php::render_page(), with a short
+         representative catalog slice standing in for TaxLane_Catalog::get_cached(). ===== -->
+    <div class="wrap">
+      <div class="taxlane-settings-page__brand-bar">
+        <span class="taxlane-settings-page__brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+            <rect x="6" y="23" width="5" height="9" rx="1.5" fill="currentColor" />
+            <rect x="13.5" y="18" width="5" height="14" rx="1.5" fill="currentColor" />
+            <rect x="21" y="12" width="5" height="20" rx="1.5" fill="#0B8457" />
+          </svg>
+        </span>
+        <span class="taxlane-settings-page__brand-wordmark">TaxLane</span>
+        <span class="taxlane-settings-page__brand-sep" aria-hidden="true">&rsaquo;</span>
+        <span class="taxlane-settings-page__brand-page-name">Settings</span>
+      </div>
+
+      <h1>TaxLane Calculators</h1>
+      <p>Copy a shortcode below onto any page or post to embed that calculator.</p>
+
+      <form method="post">
+        <button type="submit" class="button button-secondary">Refresh calculator list</button>
+      </form>
+
+      <div class="taxlane-settings-page__defaults-card">
+        <h2 class="taxlane-settings-page__defaults-heading">
+          <svg class="taxlane-settings-page__defaults-heading-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 5h8M2 8h12M2 11h6" stroke="#0b8457" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="11" cy="5" r="1.6" fill="#0b8457" />
+            <circle cx="6" cy="11" r="1.6" fill="#0b8457" />
+          </svg>
+          Defaults
+        </h2>
+        <p class="description">
+          Applied to any shortcode or block instance on this site that leaves its own Theme or Language blank. An explicit attribute on an instance always overrides these.
+        </p>
+        <form method="post">
+          <table class="form-table taxlane-settings-page__defaults-table" role="presentation">
+            <tbody>
+              <tr>
+                <th scope="row"><label for="taxlane-default-theme">Default theme</label></th>
+                <td>
+                  <select id="taxlane-default-theme" class="taxlane-settings-page__defaults-select">
+                    <option selected>Follow visitor's device</option>
+                    <option>Light</option>
+                    <option>Dark</option>
+                  </select>
+                </td>
+              </tr>
+              <tr>
+                <th scope="row"><label for="taxlane-default-locale">Default language</label></th>
+                <td>
+                  <select id="taxlane-default-locale" class="taxlane-settings-page__defaults-select">
+                    <option selected>English</option>
+                    <option>Pidgin</option>
+                    <option>Hausa</option>
+                    <option>Yorùbá</option>
+                    <option>Igbo</option>
+                  </select>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <button type="submit" class="button button-primary taxlane-settings-page__save-defaults-button">Save defaults</button>
+        </form>
+      </div>
+
+      <table class="widefat striped taxlane-settings-page__table">
+        <thead>
+          <tr>
+            <th>Calculator</th>
+            <th>Language</th>
+            <th>Shortcode</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- repeated .taxlane-shortcode-row markup, one per catalog entry -->
+          <tr>
+            <td>Nigeria PAYE Calculator 2026 — TaxLane</td>
+            <td><select class="taxlane-locale-select"><option>English</option></select></td>
+            <td>
+              <div class="taxlane-shortcode-row">
+                <input type="text" readonly class="taxlane-shortcode-input" value='[taxlane_calculator type="paye"]'>
+                <button type="button" class="taxlane-shortcode-copy-button" aria-label="Copy shortcode">
+                  <svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--copy" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" /><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="#fff" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Nigeria VAT Calculator — TaxLane</td>
+            <td><select class="taxlane-locale-select"><option>English</option></select></td>
+            <td>
+              <div class="taxlane-shortcode-row">
+                <input type="text" readonly class="taxlane-shortcode-input" value='[taxlane_calculator type="vat"]'>
+                <button type="button" class="taxlane-shortcode-copy-button" aria-label="Copy shortcode">
+                  <svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--copy" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" /><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="#fff" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>CIT Calculator Nigeria — Eligibility &amp; Capital Allowances — TaxLane</td>
+            <td><select class="taxlane-locale-select"><option>English</option></select></td>
+            <td>
+              <div class="taxlane-shortcode-row">
+                <input type="text" readonly class="taxlane-shortcode-input" value='[taxlane_calculator type="cit"]'>
+                <button type="button" class="taxlane-shortcode-copy-button" aria-label="Copy shortcode">
+                  <svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--copy" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" /><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="#fff" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Lagos Land Use Charge Calculator — TaxLane</td>
+            <td>
+              <select class="taxlane-locale-select">
+                <option>English</option>
+                <option>Hausa</option>
+                <option>Yorùbá</option>
+              </select>
+            </td>
+            <td>
+              <div class="taxlane-shortcode-row">
+                <input type="text" readonly class="taxlane-shortcode-input" value='[taxlane_calculator type="lagos-land-use-charge"]'>
+                <button type="button" class="taxlane-shortcode-copy-button is-copied" aria-label="Copied!">
+                  <svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--check" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M3 8.5L6.5 12L13 4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td>Pension (RSA) Contribution &amp; Growth Projection Calculator — TaxLane</td>
+            <td><select class="taxlane-locale-select"><option>English</option></select></td>
+            <td>
+              <div class="taxlane-shortcode-row">
+                <input type="text" readonly class="taxlane-shortcode-input" value='[taxlane_calculator type="pension"]'>
+                <button type="button" class="taxlane-shortcode-copy-button" aria-label="Copy shortcode">
+                  <svg class="taxlane-shortcode-copy-button__icon taxlane-shortcode-copy-button__icon--copy" width="14" height="14" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><rect x="5" y="5" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" /><rect x="2" y="2" width="9" height="9" rx="1.5" stroke="currentColor" stroke-width="1.4" fill="#fff" /></svg>
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="description">Catalog last updated: 2026-12-05</p>
+    </div>
+  </div>
+</div>
+</body>
+</html>
