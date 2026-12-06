@@ -33,6 +33,7 @@ require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-multilingual.php'
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-shortcode.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-settings-page.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';
+require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-embed-handler.php';
 // Not required here alongside the classes above -- see
 // class-taxlane-elementor-widget.php's own docblock for why it's required
 // from inside the `plugins_loaded` callback below instead.
@@ -68,6 +69,7 @@ add_action(
 		TaxLane_Shortcode::init();
 		TaxLane_Settings_Page::init();
 		TaxLane_Block::init();
+		TaxLane_Embed_Handler::init();
 
 		// Elementor's own classes (e.g. \Elementor\Widget_Base) are only
 		// guaranteed loaded by this point -- WordPress includes every

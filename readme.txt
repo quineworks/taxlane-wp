@@ -28,6 +28,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 * Optional `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to embed a calculator in that language instead of English — every calculator in the catalog supports all four.
 * Site-wide default theme and language, set once on the Settings → TaxLane Calculators page — every shortcode or block instance that doesn't specify its own `theme`/`locale` follows that default instead of English/the visitor's device, with no change needed to any already-published shortcode or block.
 * On a site running Polylang or WPML, an embed with no explicit `locale` attribute automatically follows the current page's own language — a Hausa, Yorùbá, Igbo, or Pidgin translation gets a matching calculator with no shortcode changes needed. An explicit `locale` attribute still takes priority over this, ahead of the site-wide default.
+* Paste a taxlane.ng calculator link — e.g. `https://taxlane.ng/calculator/paye` — on its own line in the block editor and it embeds automatically, the same way a YouTube or Twitter link does; no shortcode or block needed.
 * A native **TaxLane Calculator** widget for Elementor, with the same Calculator type, Theme, Language, and Height controls as the block editor's own block — search for "TaxLane", "Tax Calculator", or "calculator" in Elementor's widget panel.
 * Also works with Divi, Beaver Builder, and any other builder that renders shortcodes, via the `[taxlane_calculator]` shortcode, plus the classic editor and the block editor's generic Shortcode block.
 * Zero configuration, zero paid dependencies, zero ongoing cost — the plugin just renders an iframe pointed at TaxLane's own calculators.
@@ -67,6 +68,10 @@ Yes — add `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo
 
 Yes. If a shortcode or block instance leaves its `locale` attribute blank, and the page it's on is tagged with a Polylang or WPML language that matches one of TaxLane's supported locales (`pcm`, `ha`, `yo`, or `ig`), the embedded calculator follows that page's language automatically. An explicit `locale` attribute on an instance always overrides this.
 
+= Can I just paste a TaxLane calculator link instead of using the shortcode? =
+
+Yes — paste a calculator's own taxlane.ng link, e.g. `https://taxlane.ng/calculator/paye` or `https://taxlane.ng/ha/calculator/paye`, on its own line in the block or classic editor and it embeds automatically, no shortcode or block needed. This only matches a genuine taxlane.ng calculator link; any other taxlane.ng URL, or the link pasted inline mid-sentence, is left as a plain link. A theme or height override still requires the shortcode or block, since a bare link carries no attribute syntax.
+
 = Does this plugin have a native Elementor widget? =
 
 Yes. Search Elementor's widget panel for "TaxLane Calculator" (or "Tax Calculator"/"calculator") and drag it onto the page; it has the same Calculator type, Theme, Language, and Height controls as the block editor's own TaxLane Calculator block, and renders identically to the `[taxlane_calculator]` shortcode. Elementor isn't required to use this plugin — Divi, Beaver Builder, and other page builders still work via the shortcode.
@@ -102,6 +107,7 @@ Privacy policy: https://taxlane.ng/privacy
 * Native **TaxLane Calculator** block for the block editor, alongside the shortcode (same calculator type, theme, language, and height controls; one shared rendering path, so both surfaces always stay in sync).
 * Site-wide default theme/language on the Settings page, consulted only when a shortcode or block instance leaves its own `theme`/`locale` blank — an explicit attribute on any instance still overrides it.
 * On a site running Polylang or WPML, a shortcode or block instance with no `locale` attribute now follows the current page's own language when it matches one of TaxLane's supported locales, ahead of the site-wide default — an explicit `locale` attribute still overrides both.
+* Pasting a bare taxlane.ng calculator link on its own line in the block or classic editor now auto-embeds it, the same way a YouTube or Twitter link does — a new, zero-syntax placement route alongside the shortcode and block, with no network request.
 
 == Upgrade Notice ==
 
