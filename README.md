@@ -25,8 +25,11 @@ with one shortcode — no coding required.
   unsupported locale for a given calculator falls back to the English
   embed, with a notice shown to logged-in editors only.
 
-See `docs/product/wordpress-calculator-plugin.md` (this repo) for the full
-spec this plugin implements (tax-lane#2692, built across #2705/#2706/#2707).
+See `docs/product/wordpress-calculator-plugin.md` in TaxLane's main
+repository for the full spec this plugin implements (tax-lane#2692, built
+across #2705/#2706/#2707) — that path is outside this `wp-plugin/`
+directory, so it does not exist in the public `taxlane-wp` mirror this file
+is also published as.
 
 ## Development
 
