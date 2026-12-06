@@ -36,7 +36,7 @@ require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-embed-handler.php';
 // Not required here alongside the classes above -- see
 // class-taxlane-elementor-widget.php's own docblock for why it's required
-// from inside the `plugins_loaded` callback below instead.
+// from inside an `elementor/widgets/register` callback instead.
 
 register_activation_hook( __FILE__, 'taxlane_calculators_activate' );
 register_deactivation_hook( __FILE__, 'taxlane_calculators_deactivate' );
@@ -71,16 +71,32 @@ add_action(
 		TaxLane_Block::init();
 		TaxLane_Embed_Handler::init();
 
-		// Elementor's own classes (e.g. \Elementor\Widget_Base) are only
-		// guaranteed loaded by this point -- WordPress includes every
-		// active plugin's main file in one pass before firing
-		// `plugins_loaded` for any of them, so this check doesn't depend
-		// on which plugin happens to load first. Required here, not
-		// unconditionally alongside this plugin's own classes above, for
-		// the same reason.
-		if ( class_exists( '\Elementor\Widget_Base' ) ) {
-			require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-elementor-widget.php';
-			TaxLane_Elementor_Widget::register();
-		}
+		// `\Elementor\Widget_Base` is NOT reliably autoloadable yet at this
+		// point -- confirmed live against both Elementor 4.4.2 and 3.35.9:
+		// Elementor's own autoloader (includes/autoloader.php) has no
+		// classes_map entry for `Widget_Base`, so class_exists()'s default
+		// autoload falls through to a naming-convention guess
+		// (`widget-base.php` at the plugin root) that doesn't match the
+		// real file (`includes/base/widget-base.php`) and silently fails.
+		// Elementor only actually requires that file for real from inside
+		// its own `init` hook callback, well after `plugins_loaded`. A
+		// `class_exists( '\Elementor\Widget_Base' )` guard here is
+		// therefore always false and this widget never registered on any
+		// site, regardless of Elementor being active -- hooking
+		// `elementor/widgets/register` directly instead (only ever fired
+		// by Elementor's own Widgets_Manager, by which point it has
+		// already required Widget_Base for real) is the pattern Elementor
+		// itself documents for third-party widgets, and is what actually
+		// works.
+		add_action(
+			'elementor/widgets/register',
+			function ( $widgets_manager ) {
+				require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-elementor-widget.php';
+				if ( class_exists( 'TaxLane_Elementor_Widget' ) ) {
+					TaxLane_Elementor_Widget::register_widget( $widgets_manager );
+					add_action( 'elementor/editor/before_enqueue_styles', array( 'TaxLane_Elementor_Widget', 'enqueue_icon_style' ) );
+				}
+			}
+		);
 	}
 );

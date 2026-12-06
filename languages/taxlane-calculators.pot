@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T15:02:01+00:00\n"
+"POT-Creation-Date: 2026-12-06T21:15:30+00:00\n"
 "Project-Id-Version: TaxLane Nigeria Tax Calculators 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/taxlane-calculators\n"
 "X-Domain: taxlane-calculators\n"
@@ -50,52 +50,52 @@ msgstr ""
 msgid "TaxLane catalog endpoint returned an unexpected response shape."
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:102
+#: includes/class-taxlane-elementor-widget.php:105
 #: assets/js/block-editor.js:108
 msgid "TaxLane Calculator"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:136
+#: includes/class-taxlane-elementor-widget.php:139
 #: assets/js/block-editor.js:150
 msgid "Calculator settings"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:143
+#: includes/class-taxlane-elementor-widget.php:146
 #: assets/js/block-editor.js:152
 msgid "Calculator type"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:153
+#: includes/class-taxlane-elementor-widget.php:156
 #: assets/js/block-editor.js:160
 msgid "Theme"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:156
-#: includes/class-taxlane-elementor-widget.php:259
+#: includes/class-taxlane-elementor-widget.php:159
+#: includes/class-taxlane-elementor-widget.php:262
 #: assets/js/block-editor.js:121
 #: assets/js/block-editor.js:163
 msgid "Site default"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:157
+#: includes/class-taxlane-elementor-widget.php:160
 #: includes/class-taxlane-settings-page.php:338
 #: assets/js/block-editor.js:164
 msgid "Light"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:158
+#: includes/class-taxlane-elementor-widget.php:161
 #: includes/class-taxlane-settings-page.php:339
 #: assets/js/block-editor.js:165
 msgid "Dark"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:167
+#: includes/class-taxlane-elementor-widget.php:170
 #: includes/class-taxlane-settings-page.php:370
 #: assets/js/block-editor.js:172
 msgid "Language"
 msgstr ""
 
-#: includes/class-taxlane-elementor-widget.php:189
+#: includes/class-taxlane-elementor-widget.php:192
 #: assets/js/block-editor.js:181
 msgid "Height (px)"
 msgstr ""

@@ -14,13 +14,16 @@
  * a class instead of a function.
  *
  * taxlane-calculators.php only requires this file, and only calls
- * register(), from inside its `plugins_loaded` callback -- by that point
- * WordPress has already included every active plugin's main file (that is
- * what `plugins_loaded` means), so Elementor's own classes are reliably
- * loaded by then if Elementor is active at all, regardless of which
- * plugin's file WordPress happened to include first. The guard below is
- * kept anyway so this file stays safe to require directly (e.g. from a
- * test) without relying on that caller discipline.
+ * register_widget(), from inside an `elementor/widgets/register` callback
+ * -- `\Elementor\Widget_Base` is NOT reliably available yet at
+ * `plugins_loaded` (confirmed live against Elementor 3.35.9 and 4.4.2:
+ * Elementor's own autoloader has no classes_map entry for `Widget_Base`,
+ * so it's only actually required for real from inside Elementor's own
+ * `init` callback). `elementor/widgets/register` is only ever fired by
+ * Elementor's Widgets_Manager, by which point it has already required
+ * Widget_Base for real, so that is the hook this file's caller waits for.
+ * The guard below is kept anyway so this file stays safe to require
+ * directly (e.g. from a test) without relying on that caller discipline.
  */
 
 if ( ! defined( 'ABSPATH' ) ) {
