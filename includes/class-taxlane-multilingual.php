@@ -34,7 +34,10 @@ class TaxLane_Multilingual {
 			}
 		}
 
-		$locale = apply_filters( 'wpml_current_language', null );
+		// Reading WPML's own filter (its hook, not one this plugin defines)
+		// to ask what language WPML currently thinks the page is in --
+		// not a hook this plugin should prefix.
+		$locale = apply_filters( 'wpml_current_language', null ); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedHooknameFound
 		if ( is_string( $locale ) && '' !== $locale ) {
 			return $locale;
 		}

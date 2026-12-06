@@ -168,11 +168,11 @@ class TaxLane_Settings_Page {
 
 		update_option(
 			self::OPTION_DEFAULT_THEME,
-			self::sanitize_default_theme( isset( $_POST['taxlane_default_theme'] ) ? $_POST['taxlane_default_theme'] : '' )
+			self::sanitize_default_theme( isset( $_POST['taxlane_default_theme'] ) ? wp_unslash( $_POST['taxlane_default_theme'] ) : '' )
 		);
 		update_option(
 			self::OPTION_DEFAULT_LOCALE,
-			self::sanitize_default_locale( isset( $_POST['taxlane_default_locale'] ) ? $_POST['taxlane_default_locale'] : '' )
+			self::sanitize_default_locale( isset( $_POST['taxlane_default_locale'] ) ? wp_unslash( $_POST['taxlane_default_locale'] ) : '' )
 		);
 
 		set_transient(
@@ -201,7 +201,7 @@ class TaxLane_Settings_Page {
 	 * @return string '', 'light', or 'dark'.
 	 */
 	public static function sanitize_default_theme( $raw ) {
-		$theme = sanitize_key( wp_unslash( (string) $raw ) );
+		$theme = sanitize_key( (string) $raw );
 		return in_array( $theme, array( 'light', 'dark' ), true ) ? $theme : '';
 	}
 
@@ -214,7 +214,7 @@ class TaxLane_Settings_Page {
 	 * @return string One of LOCALE_LABELS' keys.
 	 */
 	public static function sanitize_default_locale( $raw ) {
-		$locale = sanitize_key( wp_unslash( (string) $raw ) );
+		$locale = sanitize_key( (string) $raw );
 		return array_key_exists( $locale, self::LOCALE_LABELS ) ? $locale : 'en';
 	}
 

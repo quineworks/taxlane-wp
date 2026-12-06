@@ -127,6 +127,17 @@ function esc_html( $text ) {
 	return htmlspecialchars( (string) $text, ENT_QUOTES );
 }
 
+/**
+ * Real wp_kses() strips anything outside $allowed_html; every caller in
+ * this plugin only ever passes it markup that is already within its own
+ * declared allowed_html() shape (TaxLane_Shortcode::render()'s own
+ * esc_url()/esc_attr()/esc_html()-escaped output), so a pass-through stub
+ * is accurate for this test suite's purposes.
+ */
+function wp_kses( $content, $allowed_html, $allowed_protocols = array() ) {
+	return (string) $content;
+}
+
 function esc_html_e( $text, $domain = null ) {
 	echo esc_html( __( $text, $domain ) );
 }

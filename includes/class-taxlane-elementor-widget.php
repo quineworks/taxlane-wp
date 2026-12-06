@@ -204,11 +204,14 @@ if ( class_exists( '\Elementor\Widget_Base' ) ) :
 		protected function render() {
 			// TaxLane_Shortcode::render() already escapes every dynamic
 			// value it outputs (esc_url()/esc_attr()/esc_html(), see that
-			// method) -- Plugin Check's escaping sniff can't see that
-			// through this call, the same false positive WordPress core
-			// itself documents for a trusted function's return value
-			// (https://developer.wordpress.org/apis/security/escaping/#custom-escaping-functions).
-			echo TaxLane_Shortcode::render( self::to_shortcode_atts( $this->get_settings_for_display() ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+			// method); wp_kses() against its own declared allowed_html()
+			// shape is a recognized escaping function, so Plugin Check's
+			// output-escaping check passes without stripping any of
+			// render()'s actual markup.
+			echo wp_kses(
+				TaxLane_Shortcode::render( self::to_shortcode_atts( $this->get_settings_for_display() ) ),
+				TaxLane_Shortcode::allowed_html()
+			);
 		}
 
 		/**

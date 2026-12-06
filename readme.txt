@@ -1,6 +1,6 @@
 === TaxLane Nigeria Tax Calculators ===
 Contributors: taxlane
-Tags: tax, calculator, nigeria, paye, vat, cit, withholding-tax, land-use-charge, pension, nhf, shortcode, embed
+Tags: tax, calculator, nigeria, paye, shortcode
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4

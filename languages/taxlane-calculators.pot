@@ -71,7 +71,7 @@ msgid "Theme"
 msgstr ""
 
 #: includes/class-taxlane-elementor-widget.php:156
-#: includes/class-taxlane-elementor-widget.php:256
+#: includes/class-taxlane-elementor-widget.php:259
 #: assets/js/block-editor.js:121
 #: assets/js/block-editor.js:163
 msgid "Site default"
@@ -187,13 +187,13 @@ msgid "Catalog last updated: %s"
 msgstr ""
 
 #. translators: %s: the invalid calculator type the author typed into the shortcode.
-#: includes/class-taxlane-shortcode.php:174
+#: includes/class-taxlane-shortcode.php:201
 #, php-format
 msgid "TaxLane: unknown calculator type \"%s\" — check taxlane.ng/embeddable-calculators.json for valid ids. (Only visible to logged-in editors.)"
 msgstr ""
 
 #. translators: %s: the unsupported locale code the author typed into the shortcode.
-#: includes/class-taxlane-shortcode.php:189
+#: includes/class-taxlane-shortcode.php:216
 #, php-format
 msgid "TaxLane: this calculator isn't available in locale \"%s\" yet — showing English. (Only visible to logged-in editors.)"
 msgstr ""

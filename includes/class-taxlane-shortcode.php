@@ -20,6 +20,33 @@ class TaxLane_Shortcode {
 	}
 
 	/**
+	 * The exact tag/attribute shape render() can ever produce (the
+	 * admin-only `<p>` notice or the `<iframe>` embed, see both below) --
+	 * for a caller that must `echo` the result directly instead of
+	 * `return`-ing it from a WordPress render callback (which WP itself
+	 * already treats as pre-escaped output), e.g.
+	 * TaxLane_Elementor_Widget::render(). Passing this to `wp_kses()`
+	 * satisfies Plugin Check's output-escaping check without stripping any
+	 * of render()'s actual markup.
+	 *
+	 * @return array<string, array<string, true>>
+	 */
+	public static function allowed_html() {
+		return array(
+			'p'      => array( 'style' => true ),
+			'iframe' => array(
+				'class'   => true,
+				'src'     => true,
+				'width'   => true,
+				'height'  => true,
+				'style'   => true,
+				'title'   => true,
+				'loading' => true,
+			),
+		);
+	}
+
+	/**
 	 * @param array<string, string>|string $atts
 	 * @return string
 	 */

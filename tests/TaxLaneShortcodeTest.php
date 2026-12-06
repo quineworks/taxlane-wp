@@ -268,6 +268,42 @@ final class TaxLaneShortcodeTest extends TestCase {
 		);
 	}
 
+	/**
+	 * TaxLane_Elementor_Widget::render() must echo this method's output
+	 * through `wp_kses( ..., TaxLane_Shortcode::allowed_html() )` instead
+	 * of returning it, since Elementor's render contract (unlike a
+	 * shortcode callback's return value) requires a direct echo -- this
+	 * guards against allowed_html() drifting out of sync with a future
+	 * change to render()'s actual tag/attribute shape, which would make
+	 * a real wp_kses() silently strip markup Plugin Check would no
+	 * longer have anything to complain about.
+	 */
+	public function test_allowed_html_covers_every_tag_and_attribute_render_can_output(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts'] = true;
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'does-not-exist' ) )
+			. TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		$allowed = TaxLane_Shortcode::allowed_html();
+
+		preg_match_all( '/<([a-z0-9]+)\b([^>]*)>/i', $html, $tags, PREG_SET_ORDER );
+		self::assertNotEmpty( $tags, 'expected at least one HTML tag in the combined render() output' );
+
+		foreach ( $tags as $tag ) {
+			$tag_name = strtolower( $tag[1] );
+			self::assertArrayHasKey( $tag_name, $allowed, "<$tag_name> is missing from TaxLane_Shortcode::allowed_html()" );
+
+			preg_match_all( '/(?:^|\s)([a-zA-Z-]+)="/', $tag[2], $attr_matches );
+			foreach ( $attr_matches[1] as $attr_name ) {
+				self::assertArrayHasKey(
+					strtolower( $attr_name ),
+					$allowed[ $tag_name ],
+					"<$tag_name>'s \"$attr_name\" attribute is missing from TaxLane_Shortcode::allowed_html()"
+				);
+			}
+		}
+	}
+
 	private function define_pll_stub_if_needed(): void {
 		if ( function_exists( 'pll_current_language' ) ) {
 			return;
