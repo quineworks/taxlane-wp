@@ -33,6 +33,7 @@ require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-multilingual.php'
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-shortcode.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-settings-page.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';
+require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-embed-handler.php';
 
 register_activation_hook( __FILE__, 'taxlane_calculators_activate' );
 register_deactivation_hook( __FILE__, 'taxlane_calculators_deactivate' );
@@ -65,5 +66,6 @@ add_action(
 		TaxLane_Shortcode::init();
 		TaxLane_Settings_Page::init();
 		TaxLane_Block::init();
+		TaxLane_Embed_Handler::init();
 	}
 );

@@ -46,6 +46,7 @@ function taxlane_wp_test_reset() {
 		'registered_styles'    => array(),
 		'localized_scripts'    => array(),
 		'registered_blocks'    => array(),
+		'registered_embed_handlers' => array(),
 		'filters'              => array(),
 		'pll_current_language' => '',
 	);
@@ -281,6 +282,11 @@ function wp_localize_script( $handle, $object_name, $l10n ) {
 
 function register_block_type( $block_type, $args = array() ) {
 	$GLOBALS['taxlane_wp_test']['registered_blocks'][] = compact( 'block_type', 'args' );
+	return true;
+}
+
+function wp_embed_register_handler( $id, $regex, $callback, $priority = 95 ) {
+	$GLOBALS['taxlane_wp_test']['registered_embed_handlers'][ $id ] = compact( 'regex', 'callback', 'priority' );
 	return true;
 }
 
