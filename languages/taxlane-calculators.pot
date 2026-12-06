@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-05T04:58:16+00:00\n"
+"POT-Creation-Date: 2026-12-06T00:53:23+00:00\n"
 "Project-Id-Version: TaxLane Nigeria Tax Calculators 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/taxlane-calculators\n"
 "X-Domain: taxlane-calculators\n"
@@ -57,7 +57,7 @@ msgid "TaxLane Calculators"
 msgstr ""
 
 #: includes/class-taxlane-settings-page.php:100
-#: includes/class-taxlane-settings-page.php:393
+#: includes/class-taxlane-settings-page.php:402
 msgid "Copy shortcode"
 msgstr ""
 
@@ -94,59 +94,59 @@ msgstr ""
 msgid "Refresh calculator list"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:314
+#: includes/class-taxlane-settings-page.php:321
 msgid "Defaults"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:316
+#: includes/class-taxlane-settings-page.php:324
 msgid "Applied to any shortcode or block instance on this site that leaves its own Theme or Language blank. An explicit attribute on an instance always overrides these."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:325
+#: includes/class-taxlane-settings-page.php:333
 msgid "Default theme"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:329
+#: includes/class-taxlane-settings-page.php:337
 msgid "Follow visitor's device"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:330
+#: includes/class-taxlane-settings-page.php:338
 #: assets/js/block-editor.js:164
 msgid "Light"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:331
+#: includes/class-taxlane-settings-page.php:339
 #: assets/js/block-editor.js:165
 msgid "Dark"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:337
+#: includes/class-taxlane-settings-page.php:345
 msgid "Default language"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:349
+#: includes/class-taxlane-settings-page.php:357
 msgid "Save defaults"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:354
+#: includes/class-taxlane-settings-page.php:363
 msgid "No calculators loaded yet — click \"Refresh calculator list\" above."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:360
+#: includes/class-taxlane-settings-page.php:369
 msgid "Calculator"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:361
+#: includes/class-taxlane-settings-page.php:370
 #: assets/js/block-editor.js:172
 msgid "Language"
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:362
+#: includes/class-taxlane-settings-page.php:371
 msgid "Shortcode"
 msgstr ""
 
 #. translators: %s: ISO date the catalog was last updated on taxlane.ng.
-#: includes/class-taxlane-settings-page.php:414
+#: includes/class-taxlane-settings-page.php:423
 #, php-format
 msgid "Catalog last updated: %s"
 msgstr ""

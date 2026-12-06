@@ -311,43 +311,52 @@ class TaxLane_Settings_Page {
 				<?php submit_button( __( 'Refresh calculator list', 'taxlane-calculators' ), 'secondary', 'submit', false ); ?>
 			</form>
 
-			<h2><?php esc_html_e( 'Defaults', 'taxlane-calculators' ); ?></h2>
-			<p class="description">
-				<?php esc_html_e( 'Applied to any shortcode or block instance on this site that leaves its own Theme or Language blank. An explicit attribute on an instance always overrides these.', 'taxlane-calculators' ); ?>
-			</p>
-			<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
-				<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_DEFAULTS_ACTION ); ?>" />
-				<?php wp_nonce_field( self::SAVE_DEFAULTS_ACTION ); ?>
-				<table class="form-table taxlane-settings-page__defaults-table" role="presentation">
-					<tbody>
-						<tr>
-							<th scope="row">
-								<label for="taxlane-default-theme"><?php esc_html_e( 'Default theme', 'taxlane-calculators' ); ?></label>
-							</th>
-							<td>
-								<select id="taxlane-default-theme" name="taxlane_default_theme">
-									<option value=""<?php selected( '', $default_theme ); ?>><?php esc_html_e( "Follow visitor's device", 'taxlane-calculators' ); ?></option>
-									<option value="light"<?php selected( 'light', $default_theme ); ?>><?php esc_html_e( 'Light', 'taxlane-calculators' ); ?></option>
-									<option value="dark"<?php selected( 'dark', $default_theme ); ?>><?php esc_html_e( 'Dark', 'taxlane-calculators' ); ?></option>
-								</select>
-							</td>
-						</tr>
-						<tr>
-							<th scope="row">
-								<label for="taxlane-default-locale"><?php esc_html_e( 'Default language', 'taxlane-calculators' ); ?></label>
-							</th>
-							<td>
-								<select id="taxlane-default-locale" name="taxlane_default_locale">
-									<?php foreach ( self::LOCALE_LABELS as $code => $label ) : ?>
-										<option value="<?php echo esc_attr( $code ); ?>"<?php selected( $code, $default_locale ); ?>><?php echo esc_html( $label ); ?></option>
-									<?php endforeach; ?>
-								</select>
-							</td>
-						</tr>
-					</tbody>
-				</table>
-				<?php submit_button( __( 'Save defaults', 'taxlane-calculators' ) ); ?>
-			</form>
+			<div class="taxlane-settings-page__defaults-card">
+				<h2 class="taxlane-settings-page__defaults-heading">
+					<svg class="taxlane-settings-page__defaults-heading-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+						<path d="M2 5h8M2 8h12M2 11h6" stroke="#0b8457" stroke-width="1.6" stroke-linecap="round" />
+						<circle cx="11" cy="5" r="1.6" fill="#0b8457" />
+						<circle cx="6" cy="11" r="1.6" fill="#0b8457" />
+					</svg>
+					<?php esc_html_e( 'Defaults', 'taxlane-calculators' ); ?>
+				</h2>
+				<p class="description">
+					<?php esc_html_e( 'Applied to any shortcode or block instance on this site that leaves its own Theme or Language blank. An explicit attribute on an instance always overrides these.', 'taxlane-calculators' ); ?>
+				</p>
+				<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+					<input type="hidden" name="action" value="<?php echo esc_attr( self::SAVE_DEFAULTS_ACTION ); ?>" />
+					<?php wp_nonce_field( self::SAVE_DEFAULTS_ACTION ); ?>
+					<table class="form-table taxlane-settings-page__defaults-table" role="presentation">
+						<tbody>
+							<tr>
+								<th scope="row">
+									<label for="taxlane-default-theme"><?php esc_html_e( 'Default theme', 'taxlane-calculators' ); ?></label>
+								</th>
+								<td>
+									<select id="taxlane-default-theme" name="taxlane_default_theme" class="taxlane-settings-page__defaults-select">
+										<option value=""<?php selected( '', $default_theme ); ?>><?php esc_html_e( "Follow visitor's device", 'taxlane-calculators' ); ?></option>
+										<option value="light"<?php selected( 'light', $default_theme ); ?>><?php esc_html_e( 'Light', 'taxlane-calculators' ); ?></option>
+										<option value="dark"<?php selected( 'dark', $default_theme ); ?>><?php esc_html_e( 'Dark', 'taxlane-calculators' ); ?></option>
+									</select>
+								</td>
+							</tr>
+							<tr>
+								<th scope="row">
+									<label for="taxlane-default-locale"><?php esc_html_e( 'Default language', 'taxlane-calculators' ); ?></label>
+								</th>
+								<td>
+									<select id="taxlane-default-locale" name="taxlane_default_locale" class="taxlane-settings-page__defaults-select">
+										<?php foreach ( self::LOCALE_LABELS as $code => $label ) : ?>
+											<option value="<?php echo esc_attr( $code ); ?>"<?php selected( $code, $default_locale ); ?>><?php echo esc_html( $label ); ?></option>
+										<?php endforeach; ?>
+									</select>
+								</td>
+							</tr>
+						</tbody>
+					</table>
+					<?php submit_button( __( 'Save defaults', 'taxlane-calculators' ), 'primary taxlane-settings-page__save-defaults-button' ); ?>
+				</form>
+			</div>
 
 			<?php if ( empty( $catalog['calculators'] ) ) : ?>
 				<p class="taxlane-settings-page__empty">

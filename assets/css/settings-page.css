@@ -42,8 +42,59 @@
 	margin-top: 16px;
 }
 
+.taxlane-settings-page__defaults-card {
+	max-width: 560px;
+	margin: 24px 0;
+	padding: 18px 20px;
+	background: #fff;
+	border: 1px solid #dcdcde;
+	border-left: 3px solid #0b8457;
+	border-radius: 4px;
+}
+
+.taxlane-settings-page__defaults-heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.taxlane-settings-page__defaults-heading-icon {
+	flex: none;
+}
+
 .taxlane-settings-page__defaults-table {
-	max-width: 500px;
+	max-width: none;
+}
+
+.taxlane-settings-page__defaults-select:hover {
+	border-color: #0b8457;
+}
+
+.taxlane-settings-page__defaults-select:focus-visible {
+	outline: 2px solid #0b8457;
+	outline-offset: 1px;
+	border-color: #0b8457;
+}
+
+.taxlane-settings-page__defaults-card .button-primary.taxlane-settings-page__save-defaults-button {
+	background: #0b8457;
+	border-color: #0b8457;
+	color: #fff;
+	box-shadow: none;
+	text-shadow: none;
+}
+
+.taxlane-settings-page__defaults-card .button-primary.taxlane-settings-page__save-defaults-button:hover,
+.taxlane-settings-page__defaults-card .button-primary.taxlane-settings-page__save-defaults-button:focus {
+	background: #09713f;
+	border-color: #09713f;
+	color: #fff;
+}
+
+.taxlane-settings-page__defaults-card .button-primary.taxlane-settings-page__save-defaults-button:focus-visible {
+	outline: 2px solid #0b8457;
+	outline-offset: 2px;
+	box-shadow: none;
 }
 
 .taxlane-settings-page__table {
