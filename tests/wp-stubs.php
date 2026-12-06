@@ -46,6 +46,8 @@ function taxlane_wp_test_reset() {
 		'registered_styles'    => array(),
 		'localized_scripts'    => array(),
 		'registered_blocks'    => array(),
+		'filters'              => array(),
+		'pll_current_language' => '',
 	);
 }
 taxlane_wp_test_reset();
@@ -280,4 +282,16 @@ function wp_localize_script( $handle, $object_name, $l10n ) {
 function register_block_type( $block_type, $args = array() ) {
 	$GLOBALS['taxlane_wp_test']['registered_blocks'][] = compact( 'block_type', 'args' );
 	return true;
+}
+
+/** Used by TaxLane_Multilingual::current_page_locale() to read WPML's `wpml_current_language` filter. */
+function add_filter( $hook, $callback, $priority = 10, $accepted_args = 1 ) {
+	$GLOBALS['taxlane_wp_test']['filters'][ $hook ][] = $callback;
+}
+
+function apply_filters( $hook, $value ) {
+	foreach ( $GLOBALS['taxlane_wp_test']['filters'][ $hook ] ?? array() as $callback ) {
+		$value = call_user_func( $callback, $value );
+	}
+	return $value;
 }

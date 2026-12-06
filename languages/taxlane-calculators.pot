@@ -152,13 +152,13 @@ msgid "Catalog last updated: %s"
 msgstr ""
 
 #. translators: %s: the invalid calculator type the author typed into the shortcode.
-#: includes/class-taxlane-shortcode.php:157
+#: includes/class-taxlane-shortcode.php:174
 #, php-format
 msgid "TaxLane: unknown calculator type \"%s\" — check taxlane.ng/embeddable-calculators.json for valid ids. (Only visible to logged-in editors.)"
 msgstr ""
 
 #. translators: %s: the unsupported locale code the author typed into the shortcode.
-#: includes/class-taxlane-shortcode.php:172
+#: includes/class-taxlane-shortcode.php:189
 #, php-format
 msgid "TaxLane: this calculator isn't available in locale \"%s\" yet — showing English. (Only visible to logged-in editors.)"
 msgstr ""

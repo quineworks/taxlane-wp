@@ -29,6 +29,7 @@ define( 'TAXLANE_CALCULATORS_DIR', plugin_dir_path( __FILE__ ) );
 define( 'TAXLANE_CALCULATORS_URL', plugin_dir_url( __FILE__ ) );
 
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-catalog.php';
+require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-multilingual.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-shortcode.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-settings-page.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';

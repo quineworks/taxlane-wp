@@ -203,4 +203,78 @@ final class TaxLaneShortcodeTest extends TestCase {
 		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/lagos-land-use-charge?embed=1"', $html );
 		self::assertStringContainsString( 'isn&#039;t available in locale', $html );
 	}
+
+	/**
+	 * tax-lane#3569 -- spec
+	 * docs/product/wordpress-plugin-multilingual-plugin-locale-sync.md.
+	 */
+	public function test_polylang_tagged_page_with_a_supported_code_renders_that_locale_with_no_notice(): void {
+		$this->define_pll_stub_if_needed();
+		$GLOBALS['taxlane_wp_test']['pll_current_language']           = 'ha';
+		$GLOBALS['taxlane_wp_test']['current_user_can']['edit_posts'] = true;
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/ha/calculator/paye?embed=1"', $html );
+		self::assertStringNotContainsString( 'TaxLane:', $html );
+	}
+
+	public function test_polylang_code_unsupported_by_this_calculator_falls_through_to_the_site_default(): void {
+		$this->define_pll_stub_if_needed();
+		$GLOBALS['taxlane_wp_test']['pll_current_language']                              = 'ha';
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'yo';
+
+		// `lagos-land-use-charge` has no `locales` key, so it falls back to
+		// `['en']`, which doesn't include either `ha` or `yo`.
+		$html = TaxLane_Shortcode::render( array( 'type' => 'lagos-land-use-charge' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/lagos-land-use-charge?embed=1"', $html );
+	}
+
+	public function test_polylang_code_not_in_taxlanes_supported_set_falls_through_to_the_site_default(): void {
+		$this->define_pll_stub_if_needed();
+		$GLOBALS['taxlane_wp_test']['pll_current_language']                                   = 'fr';
+		$GLOBALS['taxlane_wp_test']['options'][ TaxLane_Settings_Page::OPTION_DEFAULT_LOCALE ] = 'ha';
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/ha/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_wpml_only_site_resolves_identically_to_the_polylang_case(): void {
+		$this->define_pll_stub_if_needed();
+		add_filter( 'wpml_current_language', fn( $value ) => 'yo' );
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/yo/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_explicit_locale_attribute_still_wins_over_an_active_polylang_page_language(): void {
+		$this->define_pll_stub_if_needed();
+		$GLOBALS['taxlane_wp_test']['pll_current_language'] = 'ha';
+
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye', 'locale' => 'en' ) );
+
+		self::assertStringContainsString( 'src="https://taxlane.ng/calculator/paye?embed=1"', $html );
+	}
+
+	public function test_neither_polylang_nor_wpml_active_is_a_byte_identical_no_op(): void {
+		$html = TaxLane_Shortcode::render( array( 'type' => 'paye' ) );
+
+		self::assertSame(
+			'<iframe class="taxlane-calculator-embed" src="https://taxlane.ng/calculator/paye?embed=1" width="100%" height="700" style="border:1px solid #e5e7eb;border-radius:12px;" title="Nigeria PAYE Calculator 2026 — TaxLane" loading="lazy"></iframe>',
+			$html
+		);
+	}
+
+	private function define_pll_stub_if_needed(): void {
+		if ( function_exists( 'pll_current_language' ) ) {
+			return;
+		}
+
+		function pll_current_language() {
+			return $GLOBALS['taxlane_wp_test']['pll_current_language'];
+		}
+	}
 }

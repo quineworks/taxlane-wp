@@ -97,6 +97,12 @@ class TaxLane_Shortcode {
 	 * (the only locale that has ever worked), not as "supports everything",
 	 * so an old cache can't silently accept a locale it can't actually serve.
 	 *
+	 * When the attribute is omitted, the current page's own Polylang/WPML
+	 * language (tax-lane#3569, spec
+	 * docs/product/wordpress-plugin-multilingual-plugin-locale-sync.md) is
+	 * now consulted before the `#69` site-wide default -- an explicit
+	 * attribute still always wins over both.
+	 *
 	 * @param array{id: string, path: string, title: string, locales?: array<int, string>} $calculator
 	 * @param string $raw_locale The exact, unsanitized `locale` attribute.
 	 * @return array{0: string, 1: string} [the path to embed, an admin-only notice or ''].
@@ -108,8 +114,19 @@ class TaxLane_Shortcode {
 			: array( 'en' );
 
 		if ( '' === $raw_locale ) {
-			// No explicit `locale` attribute -- fall back to the site-wide
-			// default (taxlane-wp#69, spec
+			// No explicit `locale` attribute -- check the current page's
+			// own Polylang/WPML language (tax-lane#3569) before falling
+			// back to the site-wide default. Exact-match only, same
+			// discipline as the explicit attribute and the site-wide
+			// default below: an active-but-unmapped page language is "no
+			// signal", not an authoring mistake, so it falls through
+			// silently to the next rung.
+			$page_locale = TaxLane_Multilingual::current_page_locale();
+			if ( '' !== $page_locale && in_array( $page_locale, $supported_locales, true ) ) {
+				return array( self::localized_path( $path, $page_locale ), '' );
+			}
+
+			// Fall back to the site-wide default (taxlane-wp#69, spec
 			// docs/product/wordpress-plugin-sitewide-defaults.md). If this
 			// particular calculator doesn't support that default locale,
 			// fall back to English silently -- a site-wide default not
