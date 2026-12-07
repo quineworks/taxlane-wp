@@ -33,6 +33,7 @@ require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-multilingual.php'
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-shortcode.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-settings-page.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block.php';
+require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-block-patterns.php';
 require_once TAXLANE_CALCULATORS_DIR . 'includes/class-taxlane-embed-handler.php';
 // Not required here alongside the classes above -- see
 // class-taxlane-elementor-widget.php's own docblock for why it's required
@@ -69,6 +70,7 @@ add_action(
 		TaxLane_Shortcode::init();
 		TaxLane_Settings_Page::init();
 		TaxLane_Block::init();
+		TaxLane_Block_Patterns::init();
 		TaxLane_Embed_Handler::init();
 
 		// `\Elementor\Widget_Base` is NOT reliably autoloadable yet at this

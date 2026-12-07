@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-06T21:15:30+00:00\n"
+"POT-Creation-Date: 2026-12-07T01:17:16+00:00\n"
 "Project-Id-Version: TaxLane Nigeria Tax Calculators 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/taxlane-calculators\n"
 "X-Domain: taxlane-calculators\n"
@@ -38,6 +38,37 @@ msgstr ""
 #. Author URI of the plugin
 #: taxlane-calculators.php:10
 msgid "https://taxlane.ng"
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:28
+#: includes/class-taxlane-settings-page.php:60
+#: includes/class-taxlane-settings-page.php:61
+#: includes/class-taxlane-settings-page.php:305
+msgid "TaxLane Calculators"
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:34
+msgid "PAYE Calculator Section"
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:37
+msgid "Nigeria PAYE Calculator"
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:38
+msgid "Work out take-home pay after PAYE, pension, and NHF deductions."
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:47
+msgid "VAT Calculator Section"
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:50
+msgid "Nigeria VAT Calculator"
+msgstr ""
+
+#: includes/class-taxlane-block-patterns.php:51
+msgid "Check how much VAT applies to a sale or purchase."
 msgstr ""
 
 #. translators: %d: the HTTP status code the catalog endpoint returned.
@@ -98,12 +129,6 @@ msgstr ""
 #: includes/class-taxlane-elementor-widget.php:192
 #: assets/js/block-editor.js:181
 msgid "Height (px)"
-msgstr ""
-
-#: includes/class-taxlane-settings-page.php:60
-#: includes/class-taxlane-settings-page.php:61
-#: includes/class-taxlane-settings-page.php:305
-msgid "TaxLane Calculators"
 msgstr ""
 
 #: includes/class-taxlane-settings-page.php:100

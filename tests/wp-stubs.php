@@ -47,6 +47,8 @@ function taxlane_wp_test_reset() {
 		'localized_scripts'    => array(),
 		'registered_blocks'    => array(),
 		'registered_embed_handlers' => array(),
+		'registered_pattern_categories' => array(),
+		'registered_patterns'  => array(),
 		'filters'              => array(),
 		'pll_current_language' => '',
 	);
@@ -298,6 +300,16 @@ function wp_localize_script( $handle, $object_name, $l10n ) {
 
 function register_block_type( $block_type, $args = array() ) {
 	$GLOBALS['taxlane_wp_test']['registered_blocks'][] = compact( 'block_type', 'args' );
+	return true;
+}
+
+function register_block_pattern_category( $pattern_category_name, $pattern_category_properties = array() ) {
+	$GLOBALS['taxlane_wp_test']['registered_pattern_categories'][ $pattern_category_name ] = $pattern_category_properties;
+	return true;
+}
+
+function register_block_pattern( $pattern_name, $pattern_properties ) {
+	$GLOBALS['taxlane_wp_test']['registered_patterns'][ $pattern_name ] = $pattern_properties;
 	return true;
 }
 
