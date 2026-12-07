@@ -9,6 +9,7 @@ require_once __DIR__ . '/wp-stubs.php';
 require_once dirname( __DIR__ ) . '/includes/class-taxlane-catalog.php';
 require_once dirname( __DIR__ ) . '/includes/class-taxlane-multilingual.php';
 require_once dirname( __DIR__ ) . '/includes/class-taxlane-shortcode.php';
+require_once dirname( __DIR__ ) . '/includes/template-tags.php';
 require_once dirname( __DIR__ ) . '/includes/class-taxlane-settings-page.php';
 require_once dirname( __DIR__ ) . '/includes/class-taxlane-block.php';
 require_once dirname( __DIR__ ) . '/includes/class-taxlane-block-patterns.php';

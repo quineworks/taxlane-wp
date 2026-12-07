@@ -4,7 +4,7 @@ Tags: tax, calculator, nigeria, paye, shortcode
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.1.0
+Stable tag: 1.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -32,6 +32,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 * Paste a taxlane.ng calculator link — e.g. `https://taxlane.ng/calculator/paye` — on its own line in the block editor and it embeds automatically, the same way a YouTube or Twitter link does; no shortcode or block needed.
 * Two ready-to-use block patterns ("PAYE Calculator Section", "VAT Calculator Section") under a TaxLane Calculators category in the block inserter's Patterns tab, each a heading + intro sentence + calculator, insertable in one click and fully editable afterward.
 * A native **TaxLane Calculator** widget for Elementor, with the same Calculator type, Theme, Language, and Height controls as the block editor's own block — search for "TaxLane", "Tax Calculator", or "calculator" in Elementor's widget panel.
+* A `taxlane_calculator()` PHP function for theme and child-theme developers to call directly from a template file, e.g. `taxlane_calculator( array( 'type' => 'paye' ) );` — the same `type`, `theme`, `height`, and `locale` options as the shortcode, with a second `false` argument to get the markup back as a string instead of printing it.
 * Also works with Divi, Beaver Builder, and any other builder that renders shortcodes, via the `[taxlane_calculator]` shortcode, plus the classic editor and the block editor's generic Shortcode block.
 * Zero configuration, zero paid dependencies, zero ongoing cost — the plugin just renders an iframe pointed at TaxLane's own calculators.
 
@@ -78,6 +79,10 @@ Yes — paste a calculator's own taxlane.ng link, e.g. `https://taxlane.ng/calcu
 
 Yes. Search Elementor's widget panel for "TaxLane Calculator" (or "Tax Calculator"/"calculator") and drag it onto the page; it has the same Calculator type, Theme, Language, and Height controls as the block editor's own TaxLane Calculator block, and renders identically to the `[taxlane_calculator]` shortcode. Elementor isn't required to use this plugin — Divi, Beaver Builder, and other page builders still work via the shortcode.
 
+= Can I call this from a theme template file directly, without the shortcode? =
+
+Yes — use the `taxlane_calculator()` PHP function instead of `do_shortcode()`, e.g. `taxlane_calculator( array( 'type' => 'paye' ) );` inside any template file. It accepts the same `type`, `theme`, `height`, and `locale` attributes as the shortcode and renders identically, including the same admin-only notices. Pass `false` as its second argument — `taxlane_calculator( $atts, false )` — to get the markup back as a string instead of printing it immediately.
+
 == External Services ==
 
 This plugin contacts the TaxLane (taxlane.ng) service in two ways. TaxLane is the same organization that publishes this plugin, not an unrelated third party.
@@ -106,6 +111,9 @@ Privacy policy: https://taxlane.ng/privacy
 
 == Changelog ==
 
+= 1.2.0 =
+* A new `taxlane_calculator()` PHP function lets theme and child-theme developers embed a calculator directly from a template file, without needing `do_shortcode()` — same `type`, `theme`, `height`, and `locale` attributes as the shortcode, with an optional second argument to return the markup as a string instead of printing it.
+
 = 1.1.0 =
 * A native **TaxLane Calculator** widget for Elementor, with the same Calculator type, Theme, Language, and Height controls as the block editor's own block — search for "TaxLane", "Tax Calculator", or "calculator" in Elementor's widget panel.
 * Pasting a bare taxlane.ng calculator link on its own line in the block or classic editor now auto-embeds it, the same way a YouTube or Twitter link does — a new, zero-syntax placement route alongside the shortcode and block, with no network request.
@@ -119,6 +127,9 @@ Privacy policy: https://taxlane.ng/privacy
 * On a site running Polylang or WPML, a shortcode or block instance with no `locale` attribute now follows the current page's own language when it matches one of TaxLane's supported locales, ahead of the site-wide default — an explicit `locale` attribute still overrides both.
 
 == Upgrade Notice ==
+
+= 1.2.0 =
+Adds a `taxlane_calculator()` PHP template tag for direct use in theme files — additive, no breaking changes to existing shortcodes, blocks, or the Elementor widget.
 
 = 1.1.0 =
 Adds a native Elementor widget, paste-link auto-embed, two block patterns, and a Settings-page search box — all additive, no breaking changes to existing shortcodes or blocks.
