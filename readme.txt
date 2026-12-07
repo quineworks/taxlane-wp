@@ -4,7 +4,7 @@ Tags: tax, calculator, nigeria, paye, shortcode
 Requires at least: 5.8
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -106,16 +106,22 @@ Privacy policy: https://taxlane.ng/privacy
 
 == Changelog ==
 
+= 1.1.0 =
+* A native **TaxLane Calculator** widget for Elementor, with the same Calculator type, Theme, Language, and Height controls as the block editor's own block — search for "TaxLane", "Tax Calculator", or "calculator" in Elementor's widget panel.
+* Pasting a bare taxlane.ng calculator link on its own line in the block or classic editor now auto-embeds it, the same way a YouTube or Twitter link does — a new, zero-syntax placement route alongside the shortcode and block, with no network request.
+* Two ready-to-use block patterns ("PAYE Calculator Section", "VAT Calculator Section") now ship under a new TaxLane Calculators category in the block inserter's Patterns tab — each a heading, an intro sentence, and the existing TaxLane Calculator block, insertable in one click and editable afterward like any other content.
+* The Settings → TaxLane Calculators page's calculator list now has a live search box above the table — type a few letters to filter it by name, case-insensitively and anywhere in the name, with no page reload.
+
 = 1.0.0 =
 * Initial release: `[taxlane_calculator]` shortcode, Settings page, and auto-resize support.
 * Native **TaxLane Calculator** block for the block editor, alongside the shortcode (same calculator type, theme, language, and height controls; one shared rendering path, so both surfaces always stay in sync).
 * Site-wide default theme/language on the Settings page, consulted only when a shortcode or block instance leaves its own `theme`/`locale` blank — an explicit attribute on any instance still overrides it.
 * On a site running Polylang or WPML, a shortcode or block instance with no `locale` attribute now follows the current page's own language when it matches one of TaxLane's supported locales, ahead of the site-wide default — an explicit `locale` attribute still overrides both.
-* Pasting a bare taxlane.ng calculator link on its own line in the block or classic editor now auto-embeds it, the same way a YouTube or Twitter link does — a new, zero-syntax placement route alongside the shortcode and block, with no network request.
-* Two ready-to-use block patterns ("PAYE Calculator Section", "VAT Calculator Section") now ship under a new TaxLane Calculators category in the block inserter's Patterns tab — each a heading, an intro sentence, and the existing TaxLane Calculator block, insertable in one click and editable afterward like any other content.
-* The Settings → TaxLane Calculators page's calculator list now has a live search box above the table — type a few letters to filter it by name, case-insensitively and anywhere in the name, with no page reload.
 
 == Upgrade Notice ==
+
+= 1.1.0 =
+Adds a native Elementor widget, paste-link auto-embed, two block patterns, and a Settings-page search box — all additive, no breaking changes to existing shortcodes or blocks.
 
 = 1.0.0 =
 Initial release.
