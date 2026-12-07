@@ -76,6 +76,17 @@
 	border-color: #0b8457;
 }
 
+.taxlane-locale-select:hover {
+	border-color: #0b8457;
+	background-color: #e6f4ee;
+}
+
+.taxlane-locale-select:focus-visible {
+	outline: 2px solid #0b8457;
+	outline-offset: 1px;
+	border-color: #0b8457;
+}
+
 .taxlane-settings-page__defaults-card .button-primary.taxlane-settings-page__save-defaults-button {
 	background: #0b8457;
 	border-color: #0b8457;
