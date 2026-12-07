@@ -1,6 +1,11 @@
 # WordPress plugin: embed a calculator by pasting its taxlane.ng link
 
-Status: **proposed**
+Status: **shipped** (tax-lane#3668, merged 2026-12-06; `class-taxlane-
+embed-handler.php` is live in `quineworks/tax-lane:wp-plugin/includes/`).
+Stale "proposed" status corrected 2026-12-07 (scheduled product loop,
+`platform#314`/`#317`) — see `taxlane-wp#107` for the separate finding
+that this and three sibling features aren't yet in a tagged release, so
+this repo's own mirror/zip still lack them.
 Owner: `product`
 Not tied to an `agent-product` finding — `gh issue list --repo
 quineworks/taxlane-wp --state open --label agent-product` returned `[]` at

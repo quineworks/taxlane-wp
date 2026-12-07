@@ -1,6 +1,11 @@
 # WordPress plugin: live search on the Settings → TaxLane Calculators table
 
-Status: **proposed**
+Status: **shipped** (tax-lane#3684, merged 2026-12-07; the search box is
+live in `quineworks/tax-lane:wp-plugin/includes/class-taxlane-settings-
+page.php`). Stale "proposed" status corrected 2026-12-07 (scheduled
+product loop, `platform#314`/`#317`) — see `taxlane-wp#107` for the
+separate finding that this and three sibling features aren't yet in a
+tagged release, so this repo's own mirror/zip still lack them.
 Owner: `product`
 Not tied to an `agent-product` finding — this repo doesn't define an
 `agent-product` label at all (confirmed via `gh label list --repo
