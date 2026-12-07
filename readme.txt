@@ -20,7 +20,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 
 = Features =
 
-* One shortcode, every calculator — PAYE, VAT, CIT, and every federal and state calculator TaxLane publishes, picked by a `type` attribute.
+* One shortcode, every calculator — PAYE, VAT, CIT, Bulk PAYE Calculator for Payroll & HR, and every federal and state calculator TaxLane publishes, picked by a `type` attribute.
 * A native **TaxLane Calculator** block for the block editor, with the same calculator type, theme, language, and height controls as the shortcode — search for "TaxLane Calculator", "Tax Calculator", or "PAYE" in the block inserter.
 * A **Settings → TaxLane Calculators** page lists every available calculator with a ready-to-copy shortcode, so you never have to hand-type a `type` value.
 * The Settings page's calculator list has a live search box, so finding one shortcode among a growing catalog — now 25+ calculators across federal and state Land Use Charge types — takes a few keystrokes instead of scrolling.
@@ -53,6 +53,10 @@ No. The plugin and every calculator it embeds are free, with no account or API k
 = What happens if I use an invalid calculator type? =
 
 Logged-in users who can edit the page see a clear admin-only notice naming the invalid type; a logged-out visitor sees nothing rendered.
+
+= What height should I use for the Payroll calculator? =
+
+Auto-resize handles the final height, but a roster table starts taller than a single-field calculator, so starting with an explicit `height="900"` (e.g. `[taxlane_calculator type="payroll" height="900"]`) avoids a visible jump as the page loads, before it settles to fit your actual staff count.
 
 = Where does the calculator list come from? =
 
@@ -103,6 +107,7 @@ Privacy policy: https://taxlane.ng/privacy
 3. The native TaxLane Calculator block in the block editor, with its calculator type, theme, language, and height controls.
 4. The native TaxLane Calculator widget's settings panel in the Elementor editor, with its calculator type, theme, language, and height controls.
 5. The block inserter's Patterns tab, with the TaxLane Calculators category open showing the PAYE and VAT Calculator Section patterns.
+6. A `[taxlane_calculator type="payroll"]` shortcode rendered on a live page, showing the Bulk PAYE Calculator for Payroll & HR with a populated multi-employee roster table.
 
 == Changelog ==
 
