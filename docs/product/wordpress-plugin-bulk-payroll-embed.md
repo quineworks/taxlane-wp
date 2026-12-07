@@ -1,6 +1,11 @@
 # WordPress plugin: make the Bulk PAYE (Payroll) calculator embeddable
 
-Status: **proposed**
+Status: **shipped** (`taxlane-wp#109`, closed 2026-12-07; part 1 —
+`routeMeta.ts`/embeddable-widget support for `/calculator/payroll` —
+landed via `tax-lane#3706`, part 2 — this plugin's own readme.txt
+bullet/FAQ/screenshot-6 update, zero plugin code change needed per "What
+ships" below — landed via `taxlane-wp#110`). Stale "proposed" status
+corrected 2026-12-07 (scheduled product loop, `platform#314`/`#317`).
 Owner: `product`
 Not tied to an `agent-product` finding — `gh issue list --repo
 quineworks/taxlane-wp --state open --label agent-product` returned `[]`
