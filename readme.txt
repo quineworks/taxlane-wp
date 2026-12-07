@@ -23,6 +23,7 @@ TaxLane Nigeria Tax Calculators drops any of TaxLane's free, always-up-to-date N
 * One shortcode, every calculator — PAYE, VAT, CIT, and every federal and state calculator TaxLane publishes, picked by a `type` attribute.
 * A native **TaxLane Calculator** block for the block editor, with the same calculator type, theme, language, and height controls as the shortcode — search for "TaxLane Calculator", "Tax Calculator", or "PAYE" in the block inserter.
 * A **Settings → TaxLane Calculators** page lists every available calculator with a ready-to-copy shortcode, so you never have to hand-type a `type` value.
+* The Settings page's calculator list has a live search box, so finding one shortcode among a growing catalog — now 25+ calculators across federal and state Land Use Charge types — takes a few keystrokes instead of scrolling.
 * The embedded calculator auto-resizes to fit its content after loading — no fixed iframe height guessing.
 * Optional `theme="light"` or `theme="dark"`; omitted, the calculator follows the visitor's own OS/browser preference.
 * Optional `locale="pcm"` (Nigerian Pidgin), `locale="ha"` (Hausa), `locale="yo"` (Yorùbá), or `locale="ig"` (Igbo) to embed a calculator in that language instead of English — every calculator in the catalog supports all four.
@@ -112,6 +113,7 @@ Privacy policy: https://taxlane.ng/privacy
 * On a site running Polylang or WPML, a shortcode or block instance with no `locale` attribute now follows the current page's own language when it matches one of TaxLane's supported locales, ahead of the site-wide default — an explicit `locale` attribute still overrides both.
 * Pasting a bare taxlane.ng calculator link on its own line in the block or classic editor now auto-embeds it, the same way a YouTube or Twitter link does — a new, zero-syntax placement route alongside the shortcode and block, with no network request.
 * Two ready-to-use block patterns ("PAYE Calculator Section", "VAT Calculator Section") now ship under a new TaxLane Calculators category in the block inserter's Patterns tab — each a heading, an intro sentence, and the existing TaxLane Calculator block, insertable in one click and editable afterward like any other content.
+* The Settings → TaxLane Calculators page's calculator list now has a live search box above the table — type a few letters to filter it by name, case-insensitively and anywhere in the name, with no page reload.
 
 == Upgrade Notice ==
 

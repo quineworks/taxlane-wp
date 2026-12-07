@@ -45,4 +45,37 @@
 			} );
 		} );
 	} );
+
+	// Live search box above the table (taxlane-wp#103): filters already-
+	// rendered rows by substring match on the calculator-title cell, no
+	// network request -- same plain-DOM, no-bundler discipline as the
+	// locale-select/copy-button logic above.
+	var searchInput = document.querySelector( '.taxlane-settings-page__search-input' );
+
+	if ( searchInput ) {
+		var rows = Array.prototype.slice.call(
+			document.querySelectorAll( '.taxlane-settings-page__row' )
+		);
+		var noMatches = document.querySelector( '.taxlane-settings-page__no-matches' );
+
+		searchInput.addEventListener( 'input', function () {
+			var query = searchInput.value.toLowerCase();
+			var visibleCount = 0;
+
+			rows.forEach( function ( row ) {
+				var title = row.querySelector( 'td' ).textContent.toLowerCase();
+				var isMatch = -1 !== title.indexOf( query );
+
+				row.hidden = ! isMatch;
+
+				if ( isMatch ) {
+					visibleCount++;
+				}
+			} );
+
+			if ( noMatches ) {
+				noMatches.hidden = 0 !== visibleCount;
+			}
+		} );
+	}
 } )();

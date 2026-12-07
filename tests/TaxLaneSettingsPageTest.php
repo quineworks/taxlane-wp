@@ -126,6 +126,31 @@ final class TaxLaneSettingsPageTest extends TestCase {
 		$html = ob_get_clean();
 
 		self::assertStringContainsString( 'No calculators loaded yet', $html );
+		self::assertStringNotContainsString( 'taxlane-settings-page__search-input', $html );
+	}
+
+	public function test_render_page_shows_search_box_and_no_matches_message_when_catalog_populated(): void {
+		$GLOBALS['taxlane_wp_test']['current_user_can']['manage_options'] = true;
+		$GLOBALS['taxlane_wp_test']['options']['taxlane_calculators_catalog'] = array(
+			'calculators' => array(
+				array( 'id' => 'paye', 'path' => '/calculator/paye', 'title' => 'Nigeria PAYE Calculator 2026 — TaxLane' ),
+			),
+			'updatedAt'   => '2026-10-06',
+			'fetchedAt'   => time(),
+		);
+
+		ob_start();
+		TaxLane_Settings_Page::render_page();
+		$html = ob_get_clean();
+
+		self::assertStringContainsString( 'taxlane-settings-page__search-input', $html );
+		self::assertStringContainsString( 'type="search"', $html );
+		self::assertStringContainsString( 'aria-label="Search calculators by name"', $html );
+		self::assertStringContainsString( 'taxlane-settings-page__no-matches', $html );
+		self::assertMatchesRegularExpression(
+			'/taxlane-settings-page__no-matches"[^>]*\bhidden\b/',
+			$html
+		);
 	}
 
 	public function test_render_page_lists_cached_calculators_with_copyable_shortcode(): void {

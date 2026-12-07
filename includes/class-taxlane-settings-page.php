@@ -363,6 +363,14 @@ class TaxLane_Settings_Page {
 					<?php esc_html_e( 'No calculators loaded yet — click "Refresh calculator list" above.', 'taxlane-calculators' ); ?>
 				</p>
 			<?php else : ?>
+				<div class="taxlane-settings-page__search">
+					<input
+						type="search"
+						class="taxlane-settings-page__search-input"
+						placeholder="<?php echo esc_attr( __( 'Search calculators…', 'taxlane-calculators' ) ); ?>"
+						aria-label="<?php echo esc_attr( __( 'Search calculators by name', 'taxlane-calculators' ) ); ?>"
+					/>
+				</div>
 				<table class="widefat striped taxlane-settings-page__table">
 					<thead>
 						<tr>
@@ -373,7 +381,7 @@ class TaxLane_Settings_Page {
 					</thead>
 					<tbody>
 						<?php foreach ( $catalog['calculators'] as $calculator ) : ?>
-							<tr>
+							<tr class="taxlane-settings-page__row">
 								<td><?php echo esc_html( $calculator['title'] ); ?></td>
 								<td>
 									<select class="taxlane-locale-select">
@@ -415,6 +423,9 @@ class TaxLane_Settings_Page {
 						<?php endforeach; ?>
 					</tbody>
 				</table>
+				<p class="taxlane-settings-page__no-matches" hidden>
+					<?php esc_html_e( 'No calculators match your search.', 'taxlane-calculators' ); ?>
+				</p>
 				<?php if ( $catalog['updatedAt'] ) : ?>
 					<p class="description">
 						<?php

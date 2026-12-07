@@ -8,7 +8,7 @@ msgstr ""
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"POT-Creation-Date: 2026-12-07T01:17:16+00:00\n"
+"POT-Creation-Date: 2026-12-07T07:55:00+00:00\n"
 "Project-Id-Version: TaxLane Nigeria Tax Calculators 1.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/taxlane-calculators\n"
 "X-Domain: taxlane-calculators\n"
@@ -121,7 +121,7 @@ msgid "Dark"
 msgstr ""
 
 #: includes/class-taxlane-elementor-widget.php:170
-#: includes/class-taxlane-settings-page.php:370
+#: includes/class-taxlane-settings-page.php:378
 #: assets/js/block-editor.js:172
 msgid "Language"
 msgstr ""
@@ -132,7 +132,7 @@ msgid "Height (px)"
 msgstr ""
 
 #: includes/class-taxlane-settings-page.php:100
-#: includes/class-taxlane-settings-page.php:402
+#: includes/class-taxlane-settings-page.php:410
 msgid "Copy shortcode"
 msgstr ""
 
@@ -197,16 +197,28 @@ msgstr ""
 msgid "No calculators loaded yet — click \"Refresh calculator list\" above."
 msgstr ""
 
-#: includes/class-taxlane-settings-page.php:369
-msgid "Calculator"
+#: includes/class-taxlane-settings-page.php:370
+msgid "Search calculators…"
 msgstr ""
 
 #: includes/class-taxlane-settings-page.php:371
+msgid "Search calculators by name"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:377
+msgid "Calculator"
+msgstr ""
+
+#: includes/class-taxlane-settings-page.php:379
 msgid "Shortcode"
 msgstr ""
 
+#: includes/class-taxlane-settings-page.php:427
+msgid "No calculators match your search."
+msgstr ""
+
 #. translators: %s: ISO date the catalog was last updated on taxlane.ng.
-#: includes/class-taxlane-settings-page.php:423
+#: includes/class-taxlane-settings-page.php:434
 #, php-format
 msgid "Catalog last updated: %s"
 msgstr ""
