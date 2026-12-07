@@ -38,6 +38,9 @@ cd wp-plugin
 composer install
 composer test
 ```
+(On the public `taxlane-wp` mirror this file is also published as, the
+plugin already lives at this repo's own root — skip the `cd wp-plugin`
+step there.)
 
 `includes/` holds the plugin's logic (catalog cache, shortcode, settings
 page); `assets/js/resize-listener.js` is the one script shared by every
