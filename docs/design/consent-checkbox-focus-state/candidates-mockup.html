@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<!--
+  Rendered comparison for taxlane-wp's "consent checkbox has no
+  brand-consistent focus/checked state" finding. Two candidates, each
+  shown in its unfocused and :focus-visible state side by side, plus the
+  established sibling patterns (select focus-visible, button focus-visible)
+  for direct visual comparison. Not a verdict -- product decides per #257.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f0f0f1; padding: 32px; color: #1d2327; }
+  .row { display: flex; align-items: center; gap: 28px; margin-bottom: 28px; }
+  .row .label { width: 230px; font-size: 13px; }
+  .swatch { display: flex; align-items: center; gap: 10px; }
+  .swatch span { font-size: 12px; color: #646970; }
+  h2 { font-size: 15px; margin: 28px 0 10px; }
+
+  /* Existing sibling patterns, for reference */
+  select.ref {
+    font-size: 13px; padding: 4px 8px; border: 1px solid #8c8f94; border-radius: 3px;
+  }
+  select.ref.focus-visible-demo { outline: 2px solid #0b8457; outline-offset: 1px; border-color: #0b8457; }
+  button.ref {
+    padding: 0 10px; height: 30px; border: 1px solid #0b8457; border-radius: 3px;
+    background: #0b8457; color: #fff;
+  }
+  button.ref.focus-visible-demo { outline: 2px solid #0b8457; outline-offset: 2px; }
+
+  /* Candidate A: accent-color + button-style offset (2px) */
+  input.candidate-a { width: 18px; height: 18px; accent-color: #0b8457; }
+  input.candidate-a.focus-visible-demo { outline: 2px solid #0b8457; outline-offset: 2px; }
+
+  /* Candidate B: native accent color only, select-style offset (1px), no accent-color override */
+  input.candidate-b { width: 18px; height: 18px; }
+  input.candidate-b.focus-visible-demo { outline: 2px solid #0b8457; outline-offset: 1px; border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<h2>Reference: existing sibling focus-visible patterns on this page</h2>
+<div class="row">
+  <span class="label">Defaults/locale &lt;select&gt;</span>
+  <div class="swatch"><select class="ref">...</select><span>unfocused</span></div>
+  <div class="swatch"><select class="ref focus-visible-demo">...</select><span>focus-visible</span></div>
+</div>
+<div class="row">
+  <span class="label">Save defaults button</span>
+  <div class="swatch"><button class="ref">Save defaults</button><span>unfocused</span></div>
+  <div class="swatch"><button class="ref focus-visible-demo">Save defaults</button><span>focus-visible</span></div>
+</div>
+
+<h2>Candidate A — brand-green checked fill (accent-color) + button-style offset (2px)</h2>
+<div class="row">
+  <span class="label">Unchecked</span>
+  <div class="swatch"><input type="checkbox" class="candidate-a"><span>unfocused</span></div>
+  <div class="swatch"><input type="checkbox" class="candidate-a focus-visible-demo"><span>focus-visible</span></div>
+</div>
+<div class="row">
+  <span class="label">Checked</span>
+  <div class="swatch"><input type="checkbox" class="candidate-a" checked><span>unfocused</span></div>
+  <div class="swatch"><input type="checkbox" class="candidate-a focus-visible-demo" checked><span>focus-visible</span></div>
+</div>
+
+<h2>Candidate B — native checked color, select-style offset (1px), no accent-color change</h2>
+<div class="row">
+  <span class="label">Unchecked</span>
+  <div class="swatch"><input type="checkbox" class="candidate-b"><span>unfocused</span></div>
+  <div class="swatch"><input type="checkbox" class="candidate-b focus-visible-demo"><span>focus-visible</span></div>
+</div>
+<div class="row">
+  <span class="label">Checked</span>
+  <div class="swatch"><input type="checkbox" class="candidate-b" checked><span>unfocused</span></div>
+  <div class="swatch"><input type="checkbox" class="candidate-b focus-visible-demo" checked><span>focus-visible</span></div>
+</div>
+
+</body>
+</html>
