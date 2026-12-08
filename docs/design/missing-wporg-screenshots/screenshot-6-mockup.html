@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<!--
+  Static mockup for a new assets/screenshot-6.png -- readme.txt's
+  `== Screenshots ==` #6 ("The native TaxLane Calculator widget's settings
+  panel in the classic Widgets screen, with its Title, Calculator type,
+  Theme, Language, and Height controls") describes this screenshot in the
+  real source (tax-lane:wp-plugin/readme.txt), but no screenshot-6.png
+  file exists there or in this mirror -- confirmed via
+  `gh api repos/quineworks/tax-lane/contents/wp-plugin/assets` returning
+  only screenshot-1..4.png. The feature itself
+  (class-taxlane-classic-widget.php) is real and shipped (readme.txt
+  Changelog 1.3.0); only the promised screenshot was never captured.
+
+  Classic-Widgets-screen chrome (top bar, sidebar, "Available Widgets" /
+  sidebar-area columns) below is a hand-built approximation of core
+  wp-admin's own look, close enough for a directory screenshot's
+  surrounding context -- not a copy of any proprietary asset. The widget's
+  own form() markup (labels, field order, option values) is copied
+  verbatim from tax-lane:wp-plugin/includes/class-taxlane-classic-widget.php's
+  form() method, so this mockup can't silently drift from what the plugin
+  actually renders.
+
+  IMPORTANT FOR WHOEVER IMPLEMENTS THIS: commit the regenerated PNG to
+  tax-lane:wp-plugin/assets/screenshot-6.png (the mirror's real source) --
+  see taxlane-wp#82/#116 for why a taxlane-wp-only commit gets silently
+  discarded by the next wp-plugin-v* release tag's subtree-split sync.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Classic Widgets screen — TaxLane Calculator widget (screenshot mockup)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f0f1;
+    color: #3c434a;
+    font-size: 14px;
+  }
+  .wp-adminbar {
+    height: 32px; background: #1d2327; display: flex; align-items: center;
+    gap: 16px; padding: 0 12px; color: #a7aaad; font-size: 13px;
+  }
+  .wp-adminbar strong { color: #fff; font-weight: 600; }
+  .wp-adminbar .spacer { flex: 1; }
+  .wp-layout { display: flex; min-height: 720px; }
+  .wp-sidebar { width: 160px; flex: none; background: #1d2327; color: #c3c4c7; padding-top: 8px; }
+  .wp-sidebar .item { display: block; padding: 8px 12px; font-size: 13px; color: #c3c4c7; border-left: 4px solid transparent; }
+  .wp-sidebar .item.current { background: #2271b1; color: #fff; }
+  .wp-sidebar .submenu .item { padding-left: 28px; font-size: 12.5px; background: #101316; }
+  .wp-sidebar .submenu .item.active { color: #fff; font-weight: 600; border-left-color: #72aee6; }
+
+  .wp-content { flex: 1; padding: 20px 24px 60px; }
+  .wrap h1 { font-size: 23px; font-weight: 400; margin: 9px 0 16px; color: #1d2327; }
+
+  .widgets-holder-wrap { display: flex; gap: 20px; align-items: flex-start; }
+  .widget-list-area {
+    width: 290px; flex: none;
+    background: #fff; border: 1px solid #c3c4c7;
+  }
+  .widget-list-area h2 {
+    font-size: 14px; margin: 0; padding: 10px 12px;
+    border-bottom: 1px solid #c3c4c7; background: #f6f7f7;
+  }
+  .widget-tpl {
+    padding: 10px 12px; border-bottom: 1px solid #f0f0f1; font-size: 13px; color: #2c3338;
+  }
+  .widget-tpl.active-drag {
+    border-color: #0b8457; background: #e6f4ee; color: #0b8457; font-weight: 600;
+  }
+
+  .sidebar-area { flex: 1; max-width: 460px; }
+  .sidebar-area h2 {
+    font-size: 14px; margin: 0 0 10px; color: #1d2327; font-weight: 600;
+  }
+  .sidebar-box {
+    background: #fff; border: 1px solid #c3c4c7; border-radius: 2px; min-height: 40px; padding: 2px;
+  }
+
+  .widget {
+    border: 1px solid #0b8457; background: #fff;
+  }
+  .widget-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 12px; background: #e6f4ee; cursor: grab;
+  }
+  .widget-title { font-size: 13px; font-weight: 600; color: #1e1e1e; display: flex; align-items: center; gap: 8px; }
+  .widget-title .dot { width: 8px; height: 8px; border-radius: 50%; background: #0b8457; }
+  .widget-top .toggle { color: #50575e; font-size: 16px; }
+
+  .widget-inside { padding: 14px 14px 16px; border-top: 1px solid #e6f4ee; }
+  .widget-inside p { margin: 0 0 10px; }
+  .widget-inside label { display: block; font-size: 13px; color: #1d2327; margin-bottom: 4px; }
+  .widget-inside input[type="text"],
+  .widget-inside input[type="number"],
+  .widget-inside select {
+    width: 100%; font-size: 13px; padding: 5px 8px;
+    border: 1px solid #8c8f94; border-radius: 3px; background: #fff; color: #2c3338;
+  }
+  .widget-footer {
+    display: flex; justify-content: flex-end; gap: 8px;
+    padding: 10px 14px; border-top: 1px solid #f0f0f1;
+  }
+  .button-link-delete { color: #b32d2e; font-size: 13px; }
+  .button-secondary {
+    padding: 0 10px; height: 28px; line-height: 26px; font-size: 13px;
+    border: 1px solid #0b8457; border-radius: 3px; background: #f6f7f7; color: #0b8457;
+  }
+</style>
+</head>
+<body>
+
+<div class="wp-adminbar">
+  <strong>My WordPress Website</strong>
+  <span class="spacer"></span>
+  <span>Howdy, admin</span>
+</div>
+
+<div class="wp-layout">
+  <div class="wp-sidebar">
+    <span class="item">Dashboard</span>
+    <span class="item">Posts</span>
+    <span class="item">Media</span>
+    <span class="item">Pages</span>
+    <span class="item">Comments</span>
+    <span class="item current">Appearance</span>
+    <div class="submenu">
+      <span class="item">Themes</span>
+      <span class="item active">Widgets</span>
+      <span class="item">Menus</span>
+      <span class="item">Customize</span>
+    </div>
+    <span class="item">Plugins</span>
+    <span class="item">Users</span>
+    <span class="item">Tools</span>
+    <span class="item">Settings</span>
+  </div>
+
+  <div class="wp-content">
+    <div class="wrap">
+      <h1>Widgets</h1>
+      <div class="widgets-holder-wrap">
+        <div class="widget-list-area">
+          <h2>Available Widgets</h2>
+          <div class="widget-tpl">Custom HTML</div>
+          <div class="widget-tpl">Navigation Menu</div>
+          <div class="widget-tpl">Search</div>
+          <div class="widget-tpl active-drag">TaxLane Calculator</div>
+          <div class="widget-tpl">Text</div>
+        </div>
+
+        <div class="sidebar-area">
+          <h2>Footer Widget Area</h2>
+          <div class="sidebar-box">
+            <div class="widget">
+              <div class="widget-top">
+                <span class="widget-title"><span class="dot"></span>TaxLane Calculator</span>
+                <span class="toggle">▾</span>
+              </div>
+              <div class="widget-inside">
+                <p>
+                  <label>Title:</label>
+                  <input type="text" value="Quick PAYE Calculator">
+                </p>
+                <p>
+                  <label>Calculator type:</label>
+                  <select>
+                    <option selected>Nigeria PAYE Calculator 2026 — TaxLane</option>
+                    <option>Nigeria VAT Calculator — TaxLane</option>
+                    <option>CIT Calculator Nigeria — TaxLane</option>
+                  </select>
+                </p>
+                <p>
+                  <label>Theme:</label>
+                  <select>
+                    <option selected>Site default</option>
+                    <option>Light</option>
+                    <option>Dark</option>
+                  </select>
+                </p>
+                <p>
+                  <label>Language:</label>
+                  <select>
+                    <option selected>Site default</option>
+                    <option>Pidgin</option>
+                    <option>Hausa</option>
+                  </select>
+                </p>
+                <p style="margin-bottom:0;">
+                  <label>Height (px):</label>
+                  <input type="number" value="700">
+                </p>
+              </div>
+              <div class="widget-footer">
+                <span class="button-link-delete">Delete</span>
+                <span class="button-secondary">Save</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

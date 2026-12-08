@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<!--
+  Static mockup for a new assets/screenshot-7.png -- readme.txt's
+  `== Screenshots ==` #7 ("The consent-gated 'Load calculator' placeholder
+  on a live page, next to the Settings-page toggle that enables it")
+  describes this screenshot in the real source
+  (tax-lane:wp-plugin/readme.txt), but no screenshot-7.png file exists
+  there or in this mirror -- confirmed via `gh api
+  repos/quineworks/tax-lane/contents/wp-plugin/assets` returning only
+  screenshot-1..4.png. The feature itself (TaxLane_Shortcode::
+  render_placeholder(), the Settings-page "Require cookie consent..."
+  checkbox) is real and shipped (readme.txt Changelog 1.4.0); only the
+  promised screenshot was never captured.
+
+  Left pane: the live front-end placeholder, markup/inline styles copied
+  verbatim from tax-lane:wp-plugin/includes/class-taxlane-shortcode.php's
+  render_placeholder(). Right pane: the Settings page's "Defaults" card
+  consent toggle, markup copied verbatim from
+  tax-lane:wp-plugin/includes/class-taxlane-settings-page.php::render_page(),
+  with assets/css/settings-page.css included unmodified via its real file
+  path. Two-pane "feature + the setting that enables it" layout is a
+  presentation choice made for this one screenshot only (the real
+  checkbox lives on a separate admin screen from the real front-end
+  placeholder) -- stitching them side by side is the clearest single frame
+  for what readme.txt's own screenshot description asks for.
+
+  IMPORTANT FOR WHOEVER IMPLEMENTS THIS: commit the regenerated PNG to
+  tax-lane:wp-plugin/assets/screenshot-7.png (the mirror's real source) --
+  see taxlane-wp#82/#116 for why a taxlane-wp-only commit gets silently
+  discarded by the next wp-plugin-v* release tag's subtree-split sync.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Consent-gated placeholder + Settings toggle (screenshot mockup)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #f0f0f1;
+    color: #3c434a;
+    font-size: 14px;
+  }
+  .frame { display: flex; min-height: 700px; }
+
+  /* ---- Left: live front-end page ---- */
+  .front-pane {
+    width: 440px; flex: none;
+    background: #fff;
+    padding: 32px 28px;
+  }
+  .front-pane .browser-chrome {
+    height: 28px; background: #e9e9ea; border: 1px solid #d8d8d9;
+    border-bottom: none; border-radius: 6px 6px 0 0;
+    display: flex; align-items: center; gap: 6px; padding: 0 10px;
+    margin: -32px -28px 0;
+  }
+  .browser-chrome .dot { width: 9px; height: 9px; border-radius: 50%; background: #d0d0d1; }
+  .browser-url {
+    margin: 0 -28px 28px; padding: 8px 16px;
+    background: #fafafa; border: 1px solid #d8d8d9; border-top: none;
+    font-size: 12px; color: #646970;
+  }
+  .front-pane h1 { font-size: 22px; margin: 0 0 8px; color: #1d2327; }
+  .front-pane p.lead { margin: 0 0 20px; color: #50575e; font-size: 14px; }
+
+  /* taxlane-calculator-placeholder: verbatim from render_placeholder() */
+  .taxlane-calculator-placeholder {
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 10px; height: 320px; border: 1px solid #e5e7eb; border-radius: 12px;
+    background: #f9fafb; padding: 24px; text-align: center; box-sizing: border-box;
+  }
+  .taxlane-calculator-placeholder p.ph-title { margin: 0; font-weight: 600; color: #1d2327; }
+  .taxlane-calculator-placeholder p.ph-sub { margin: 0; color: #50575e; font-size: 13.5px; max-width: 320px; }
+  .taxlane-calculator-placeholder__load-button {
+    margin-top: 4px; padding: 9px 18px; font-size: 13.5px; font-weight: 600;
+    color: #fff; background: #0b8457; border: none; border-radius: 6px; cursor: pointer;
+  }
+  .ph-icon {
+    width: 40px; height: 40px; border-radius: 50%; background: #e6f4ee;
+    display: flex; align-items: center; justify-content: center; margin-bottom: 2px;
+  }
+
+  /* ---- Right: wp-admin settings page, consent toggle focused ---- */
+  .admin-pane { flex: 1; background: #f0f0f1; display: flex; flex-direction: column; }
+  .wp-adminbar {
+    height: 32px; background: #1d2327; display: flex; align-items: center;
+    gap: 16px; padding: 0 16px; color: #a7aaad; font-size: 13px;
+  }
+  .wp-adminbar strong { color: #fff; font-weight: 600; }
+  .admin-content { padding: 24px 32px; }
+  .admin-content h1 { font-size: 21px; font-weight: 400; margin: 0 0 14px; color: #1d2327; }
+
+  .taxlane-settings-page__defaults-card {
+    max-width: 520px; padding: 18px 20px; background: #fff;
+    border: 1px solid #dcdcde; border-left: 3px solid #0b8457; border-radius: 4px;
+  }
+  .taxlane-settings-page__defaults-heading {
+    display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 15px;
+  }
+  .form-table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+  .form-table th {
+    text-align: left; font-weight: 600; padding: 12px 10px 12px 0; width: 230px;
+    vertical-align: top; color: #1d2327; font-size: 13.5px;
+  }
+  .form-table td { padding: 10px 0; vertical-align: top; }
+  .form-table .description { color: #646970; font-size: 12.5px; margin: 6px 0 0; line-height: 1.5; max-width: 300px; }
+  select {
+    font-size: 13px; padding: 4px 8px; border: 1px solid #8c8f94; border-radius: 3px;
+    background: #fff; color: #2c3338;
+  }
+  .consent-row { background: #f3faf7; }
+  .consent-row th, .consent-row td { padding-top: 14px; padding-bottom: 14px; }
+  input[type="checkbox"] {
+    width: 18px; height: 18px; accent-color: #0b8457; vertical-align: middle; margin-right: 6px;
+  }
+  .checkbox-row { display: flex; align-items: flex-start; gap: 0; }
+  .highlight-ring {
+    outline: 2px solid #0b8457; outline-offset: 6px; border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+
+<div class="frame">
+  <div class="front-pane">
+    <div class="browser-chrome"><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+    <div class="browser-url">acmehr.example.com/resources/paye-calculator</div>
+    <h1>PAYE Calculator</h1>
+    <p class="lead">Work out your take-home pay after PAYE, pension, and NHF deductions.</p>
+
+    <div class="taxlane-calculator-placeholder">
+      <div class="ph-icon">
+        <svg width="18" height="18" viewBox="0 0 32 32" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="23" width="5" height="9" rx="1.5" fill="#0b8457" />
+          <rect x="13.5" y="18" width="5" height="14" rx="1.5" fill="#0b8457" />
+          <rect x="21" y="12" width="5" height="20" rx="1.5" fill="#0b8457" />
+        </svg>
+      </div>
+      <p class="ph-title">Nigeria PAYE Calculator 2026 — TaxLane</p>
+      <p class="ph-sub">This calculator loads from taxlane.ng, which uses analytics cookies — click to load it.</p>
+      <button type="button" class="taxlane-calculator-placeholder__load-button">Load calculator</button>
+    </div>
+  </div>
+
+  <div class="admin-pane">
+    <div class="wp-adminbar">
+      <strong>Settings → TaxLane Calculators</strong>
+      <span style="flex:1"></span>
+      <span>Howdy, admin</span>
+    </div>
+    <div class="admin-content">
+      <h1>TaxLane Calculators</h1>
+      <div class="taxlane-settings-page__defaults-card">
+        <h2 class="taxlane-settings-page__defaults-heading">
+          <svg width="15" height="15" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M2 5h8M2 8h12M2 11h6" stroke="#0b8457" stroke-width="1.6" stroke-linecap="round" />
+            <circle cx="11" cy="5" r="1.6" fill="#0b8457" />
+            <circle cx="6" cy="11" r="1.6" fill="#0b8457" />
+          </svg>
+          Defaults
+        </h2>
+        <table class="form-table" role="presentation">
+          <tbody>
+            <tr>
+              <th scope="row">Default language</th>
+              <td><select><option>English</option></select></td>
+            </tr>
+            <tr class="consent-row">
+              <th scope="row" class="highlight-ring" style="display:inline-block;">
+                Require cookie consent before loading calculators
+              </th>
+              <td>
+                <div class="checkbox-row">
+                  <input type="checkbox" checked>
+                </div>
+                <p class="description">When enabled, every calculator shows a "Load calculator" placeholder instead of loading immediately, until the visitor consents to the category below (via a cookie-consent plugin) or clicks the placeholder themselves. Off by default — every calculator loads exactly as it does today.</p>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Consent category</th>
+              <td><select><option selected>Statistics</option><option>Marketing</option><option>Functional</option></select></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

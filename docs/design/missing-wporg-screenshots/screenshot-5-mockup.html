@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<!--
+  Static mockup for a new assets/screenshot-5.png -- readme.txt's
+  `== Screenshots ==` #5 ("The block inserter's Patterns tab, with the
+  TaxLane Calculators category open showing the PAYE and VAT Calculator
+  Section patterns") describes this screenshot in both this repo and the
+  real source (tax-lane:wp-plugin/readme.txt), but no screenshot-5.png
+  file exists in either place -- confirmed via
+  `gh api repos/quineworks/tax-lane/contents/wp-plugin/assets` returning
+  only screenshot-1..4.png. The feature itself (class-taxlane-block-
+  patterns.php) is real and shipped; only the promised screenshot was
+  never captured.
+
+  Block-editor chrome (top toolbar, inserter popover, Patterns tab layout,
+  category sidebar) below is a hand-built approximation of Gutenberg's own
+  look, close enough for a directory screenshot's surrounding context --
+  not a copy of any proprietary asset. Pattern titles/category label and
+  the heading+paragraph copy inside each pattern preview are copied
+  verbatim from includes/class-taxlane-block-patterns.php (section_content()
+  / register()), so this mockup can't silently drift from what the plugin
+  actually registers.
+
+  IMPORTANT FOR WHOEVER IMPLEMENTS THIS: commit the regenerated PNG to
+  tax-lane:wp-plugin/assets/screenshot-5.png (the mirror's real source) --
+  see taxlane-wp#82/#116 for why a taxlane-wp-only commit gets silently
+  discarded by the next wp-plugin-v* release tag's subtree-split sync.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Block inserter — Patterns tab (screenshot mockup)</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: #1e1e1e;
+    color: #1e1e1e;
+    font-size: 14px;
+  }
+
+  .editor-topbar {
+    height: 60px;
+    background: #fff;
+    border-bottom: 1px solid #e0e0e0;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+  }
+  .editor-topbar .wp-logo {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: #1e1e1e; flex: none;
+  }
+  .editor-topbar .divider { width: 1px; height: 32px; background: #e0e0e0; }
+  .editor-topbar .inserter-toggle {
+    display: flex; align-items: center; gap: 6px;
+    height: 36px; padding: 0 12px; border-radius: 4px;
+    background: #1e1e1e; color: #fff; font-size: 13px; font-weight: 500;
+  }
+  .editor-topbar .title-skeleton {
+    width: 220px; height: 10px; border-radius: 2px; background: #e0e0e0;
+  }
+  .editor-topbar .spacer { flex: 1; }
+  .editor-topbar .pill {
+    width: 70px; height: 28px; border-radius: 4px; background: #f0f0f0;
+  }
+  .editor-topbar .publish {
+    width: 70px; height: 32px; border-radius: 4px; background: #2271b1; color: #fff;
+    display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 500;
+  }
+
+  .editor-canvas {
+    height: 700px;
+    background: #f0f0f1;
+    position: relative;
+    padding: 24px 0;
+  }
+  .canvas-page {
+    max-width: 680px;
+    margin: 0 auto;
+    background: #fff;
+    padding: 50px 60px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08);
+    opacity: 0.5;
+  }
+  .skeleton-line { height: 12px; background: #e9e9e9; border-radius: 2px; margin-bottom: 10px; }
+  .skeleton-line.w60 { width: 60%; }
+  .skeleton-line.w90 { width: 90%; }
+  .skeleton-line.w40 { width: 40%; }
+
+  /* ---- Inserter popover ---- */
+  .inserter {
+    position: absolute;
+    top: 0;
+    left: 16px;
+    width: 560px;
+    height: 652px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 0 0 4px 4px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.18);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .inserter-tabs {
+    display: flex;
+    gap: 4px;
+    padding: 12px 16px 0;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .inserter-tabs .tab {
+    padding: 8px 4px 10px;
+    font-size: 13px;
+    color: #757575;
+    border-bottom: 2px solid transparent;
+  }
+  .inserter-tabs .tab.active {
+    color: #1e1e1e;
+    font-weight: 600;
+    border-bottom-color: #1e1e1e;
+  }
+  .inserter-search {
+    padding: 12px 16px;
+    border-bottom: 1px solid #e0e0e0;
+  }
+  .inserter-search input {
+    width: 100%;
+    height: 36px;
+    border: 1px solid #949494;
+    border-radius: 2px;
+    padding: 0 12px;
+    font-size: 13px;
+    color: #1e1e1e;
+  }
+  .inserter-body { flex: 1; display: flex; overflow: hidden; }
+  .inserter-categories {
+    width: 160px;
+    flex: none;
+    border-right: 1px solid #e0e0e0;
+    padding: 8px 0;
+    overflow-y: auto;
+  }
+  .inserter-categories .cat {
+    padding: 8px 16px;
+    font-size: 13px;
+    color: #1e1e1e;
+  }
+  .inserter-categories .cat.active {
+    background: #f0f0f1;
+    font-weight: 600;
+    position: relative;
+  }
+  .inserter-categories .cat.active::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 3px;
+    background: #0b8457;
+  }
+  .inserter-categories .cat.taxlane {
+    font-weight: 600;
+  }
+  .inserter-patterns {
+    flex: 1;
+    padding: 16px;
+    overflow-y: auto;
+  }
+  .inserter-patterns h3 {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: #757575;
+    margin: 0 0 12px;
+    font-weight: 600;
+  }
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pattern-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+    background: #fff;
+  }
+  .pattern-card.selected {
+    border-color: #0b8457;
+    box-shadow: 0 0 0 1px #0b8457;
+  }
+  .pattern-card .preview {
+    padding: 14px 12px;
+    background: #fff;
+    min-height: 118px;
+  }
+  .pattern-card .preview h4 {
+    font-size: 13px;
+    font-weight: 600;
+    color: #1e1e1e;
+    margin: 0 0 6px;
+  }
+  .pattern-card .preview p.copy {
+    font-size: 10.5px;
+    color: #50575e;
+    margin: 0 0 8px;
+    line-height: 1.4;
+  }
+  .pattern-card .preview .calc-stub {
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #f9fafb;
+    height: 46px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #0b8457;
+    font-size: 10px;
+    font-weight: 600;
+  }
+  .pattern-card .label {
+    padding: 8px 10px;
+    font-size: 12px;
+    color: #1e1e1e;
+    border-top: 1px solid #f0f0f1;
+    background: #fcfcfc;
+  }
+  .calc-icon {
+    width: 16px; height: 16px; border-radius: 50%;
+    background: #0b8457; flex: none;
+    display: flex; align-items: center; justify-content: center;
+  }
+</style>
+</head>
+<body>
+
+<div class="editor-topbar">
+  <div class="wp-logo"></div>
+  <div class="divider"></div>
+  <div class="inserter-toggle">
+    <span>+</span><span>Block</span>
+  </div>
+  <div class="title-skeleton"></div>
+  <div class="spacer"></div>
+  <div class="pill"></div>
+  <div class="pill"></div>
+  <div class="publish">Publish</div>
+</div>
+
+<div class="editor-canvas">
+  <div class="canvas-page">
+    <div class="skeleton-line w60" style="height:22px;"></div>
+    <div class="skeleton-line w90"></div>
+    <div class="skeleton-line w90"></div>
+    <div class="skeleton-line w40"></div>
+  </div>
+
+  <div class="inserter">
+    <div class="inserter-tabs">
+      <span class="tab">Blocks</span>
+      <span class="tab active">Patterns</span>
+      <span class="tab">Media</span>
+      <span class="tab">Reusable</span>
+    </div>
+    <div class="inserter-search">
+      <input type="text" placeholder="Search" value="TaxLane">
+    </div>
+    <div class="inserter-body">
+      <div class="inserter-categories">
+        <div class="cat">Featured</div>
+        <div class="cat">General</div>
+        <div class="cat">Text</div>
+        <div class="cat">Gallery</div>
+        <div class="cat taxlane active">TaxLane Calculators</div>
+        <div class="cat">Query</div>
+      </div>
+      <div class="inserter-patterns">
+        <h3>TaxLane Calculators</h3>
+        <div class="pattern-grid">
+          <div class="pattern-card selected">
+            <div class="preview">
+              <h4>Nigeria PAYE Calculator</h4>
+              <p class="copy">Work out take-home pay after PAYE, pension, and NHF deductions.</p>
+              <div class="calc-stub"><span class="calc-icon"></span>TaxLane Calculator</div>
+            </div>
+            <div class="label">PAYE Calculator Section</div>
+          </div>
+          <div class="pattern-card">
+            <div class="preview">
+              <h4>Nigeria VAT Calculator</h4>
+              <p class="copy">Check how much VAT applies to a sale or purchase.</p>
+              <div class="calc-stub"><span class="calc-icon"></span>TaxLane Calculator</div>
+            </div>
+            <div class="label">VAT Calculator Section</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
